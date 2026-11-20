@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useProjectPanelStore } from "./stores/useProjectPanelStore";
 import { Preload } from "@react-three/drei";
 import { LoadingState } from "./utils/Types";
+import { NoToneMapping } from "three";
 
 import Portfolio from "./components/Portfolio";
 import MusicMenu from "./components/MusicMenu/MusicMenu";
@@ -13,7 +14,7 @@ import useProjectDescription from "./hooks/useProjectDescription";
 import ColorPalette from "./components/Targets/PaintingBoard/ColorPalette";
 import VRVideo from "./components/VRVideo/VRVideo";
 import LoadingScreen from "./components/LoadingScreen/LoadingScreen";
-import { NoToneMapping } from "three";
+import LightingMenu from "./components/LightingMenu/LightingMenu";
 
 const Experience = () => {
 	const urlParams = new URLSearchParams(window.location.search);
@@ -39,6 +40,7 @@ const Experience = () => {
 			) : (
 				<>
 					<MusicMenu />
+					<LightingMenu />
 					<MusicPlayer />
 					<ColorPalette />
 					<VRVideo />

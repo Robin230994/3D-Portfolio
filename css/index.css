@@ -335,9 +335,9 @@
   height: 100%;
 }
 
-.music-menu-btn {
+.music-menu-btn,
+.lighting-menu-btn {
   position: fixed;
-  right: 32px;
   top: 32px;
   width: 48px;
   height: 48px;
@@ -352,17 +352,28 @@
   transition: transform 0.2s ease, background 0.2s ease;
 }
 
-.music-icon {
+.music-menu-btn {
+  right: 32px;
+}
+
+.lighting-menu-btn {
+  right: 102px;
+}
+
+.music-icon,
+.lighting-icon {
   color: #000;
 }
 
-.music-menu-btn:hover {
+.music-menu-btn:hover,
+.lighting-menu-btn:hover {
   cursor: pointer;
   background-color: #1c1c1e;
   transform: translateY(-2px);
 }
 
-.music-menu-btn:hover .music-icon {
+.music-menu-btn:hover .music-icon,
+.lighting-menu-btn:hover .lighting-icon {
   color: #fff;
 }
 
