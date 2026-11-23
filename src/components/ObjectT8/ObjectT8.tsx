@@ -9,6 +9,7 @@ const ObjectT8: FC<CustomMeshProps> = ({ name, nodes }) => {
 	const ObjectT8 = nodes["object_t7"] as Mesh;
 	const LED_Floor_Light = nodes["LED_Lamp_Lighting"] as Mesh;
 	const activeLEDColor = useRoomLightingStore((state) => state.activeLEDColor);
+	const ledLampBrightness = useRoomLightingStore((state) => state.ledLampBrightness);
 
 	const pointLightRef = useRef<PointLight>(null!);
 	const pointLightMaterialRef = useRef<MeshStandardMaterial>(null);
@@ -16,11 +17,10 @@ const ObjectT8: FC<CustomMeshProps> = ({ name, nodes }) => {
 	useRoomLightSwitch(activeLEDColor, pointLightMaterialRef);
 	useRoomLightSwitch(activeLEDColor, pointLightRef);
 
-	const { LED_pointLightPos, LED_pointLightIntensity, LED_pointLightDistance, LED_pointLightDecay } = useControls("Lights", {
+	const { LED_pointLightPos, LED_pointLightDistance, LED_pointLightDecay } = useControls("Lights", {
 		LED_Lamp: folder(
 			{
 				LED_pointLightPos: { value: { x: 6.5, y: 1.8, z: 2.6 }, step: 0.1 },
-				LED_pointLightIntensity: { value: 4.8, step: 0.1 },
 				LED_pointLightDistance: { value: 2.8, step: 0.1 },
 				LED_pointLightDecay: { value: 2.6, step: 0.1 },
 			},
@@ -42,7 +42,7 @@ const ObjectT8: FC<CustomMeshProps> = ({ name, nodes }) => {
 				position={[LED_pointLightPos.x, LED_pointLightPos.y, LED_pointLightPos.z]}
 				distance={LED_pointLightDistance}
 				decay={LED_pointLightDecay}
-				intensity={LED_pointLightIntensity}
+				intensity={ledLampBrightness}
 			/>
 		</group>
 	);

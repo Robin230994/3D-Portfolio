@@ -11,14 +11,16 @@ const LightingMenu: FC = () => {
 	const lightMenuOpen = useRoomLightingStore((state) => state.lightMenuOpen);
 	const activeCeilingColor = useRoomLightingStore((state) => state.activeCeilingColor);
 	const activeLEDColor = useRoomLightingStore((state) => state.activeLEDColor);
+	const ceilingLampBrightness = useRoomLightingStore((state) => state.ceilingLampBrightness);
+	const ledLampBrightness = useRoomLightingStore((state) => state.ledLampBrightness);
 	const setCeilingColor = useRoomLightingStore((state) => state.setCeilingColor);
 	const setActiveLEDColor = useRoomLightingStore((state) => state.setLEDColor);
+	const setCeilingLampBrightness = useRoomLightingStore((state) => state.setCeilingLampBrightness);
+	const setLEDLampBrightness = useRoomLightingStore((state) => state.setLEDLampBrightness);
 	const toggleLightMenu = useRoomLightingStore((state) => state.toggleLightMenu);
 
 	const [renderMenu, setRenderMenu] = useState(lightMenuOpen);
 	const [isClosing, setIsClosing] = useState(false);
-	const [ceilingBrightness, setCeilingBrightness] = useState(0);
-	const [ledBrightness, setLEDBrightness] = useState(0);
 
 	const moodsRef = useRef<HTMLDivElement>(null);
 
@@ -145,8 +147,12 @@ const LightingMenu: FC = () => {
 								<Sun size={30} color="#888" />
 								<input
 									type="range"
-									onChange={(event) => setCeilingBrightness(Number(event.target.value))}
-									style={{ "--progress": `${ceilingBrightness}%` } as CSSProperties}
+									min={1}
+									max={5}
+									step={0.5}
+									value={ceilingLampBrightness}
+									onChange={(event) => setCeilingLampBrightness(Number(event.target.value))}
+									style={{ "--progress": `${ceilingLampBrightness}%` } as CSSProperties}
 								/>
 								<Sun size={30} color="#FFF2DC" />
 							</div>
@@ -173,8 +179,12 @@ const LightingMenu: FC = () => {
 								<Sun size={30} color="#888" />
 								<input
 									type="range"
-									onChange={(event) => setLEDBrightness(Number(event.target.value))}
-									style={{ "--progress": `${ledBrightness}%` } as CSSProperties}
+									min={1}
+									max={5}
+									step={0.5}
+									value={ledLampBrightness}
+									onChange={(event) => setLEDLampBrightness(Number(event.target.value))}
+									style={{ "--progress": `${ledLampBrightness}%` } as CSSProperties}
 								/>
 								<Sun size={30} color="#FFF2DC" />
 							</div>

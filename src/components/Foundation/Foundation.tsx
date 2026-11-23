@@ -15,6 +15,7 @@ const Foundation: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 	const Foundation = nodes["foundation_t1"] as Mesh;
 	const setCurrentCameraPlace = useCameraStore((state) => state.setCurrentCameraPlace);
 	const activeCeilingColor = useRoomLightingStore((state) => state.activeCeilingColor);
+	const ceilingLampBrightness = useRoomLightingStore((state) => state.ceilingLampBrightness);
 
 	const ceilingLightMaterialRef = useRef<MeshStandardMaterial>(null);
 	const ceilingLightRef = useRef<RectAreaLight>(null);
@@ -49,7 +50,7 @@ const Foundation: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 			<rectAreaLight
 				ref={ceilingLightRef}
 				color="#f4ac5a"
-				intensity={ceilingLightIntensity}
+				intensity={ceilingLampBrightness}
 				position={[ceilingLightPos.x, ceilingLightPos.y, ceilingLightPos.z]}
 				rotation={[ceilingLightRot.x, ceilingLightRot.y, ceilingLightRot.z]}
 				width={ceilingLightWidth}
