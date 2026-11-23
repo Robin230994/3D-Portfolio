@@ -15,16 +15,20 @@ type RoomTheme = {
 };
 
 interface IRoomLighting {
+	lightMenuOpen: boolean;
 	activeCeilingColor: Color;
 	activeLEDColor: Color;
+	toggleLightMenu: (open: boolean) => void;
 	setCeilingColor: (color: Color) => void;
 	setLEDColor: (color: Color) => void;
 	setRoomColorTheme: (theme: RoomTheme) => void;
 }
 
 export const useRoomLightingStore = create<IRoomLighting>((set) => ({
+	lightMenuOpen: false,
 	activeCeilingColor: new Color("#f4ac5a"),
 	activeLEDColor: new Color("#f4ac5a"),
+	toggleLightMenu: (open) => set({ lightMenuOpen: !open }),
 	setCeilingColor: (color) => set({ activeCeilingColor: color }),
 	setLEDColor: (color) => set({ activeLEDColor: color }),
 	setRoomColorTheme: (theme) =>

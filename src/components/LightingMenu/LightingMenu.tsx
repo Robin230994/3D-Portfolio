@@ -1,18 +1,216 @@
-import { FC, useState } from "react";
+import { CSSProperties, FC, useEffect, useRef, useState } from "react";
 import { useVRStore, VRTransition } from "../../stores/useVRStore";
-import { Lightbulb } from "lucide-react";
+import { Lightbulb, Sun } from "lucide-react";
+import { useRoomLightingStore } from "../../stores/useRoomLightingStore";
+
+const selectableColors = ["#F4AC5A", "#FFF2DC", "#3ED4B2", "#37B8D4", "#43247A", "#C53855"];
 
 const LightingMenu: FC = () => {
 	const vrPhase = useVRStore((state) => state.vrPhase);
-	const [lightingMenuOpen, setLightingMenuOpen] = useState(false);
+	const lightMenuOpen = useRoomLightingStore((state) => state.lightMenuOpen);
+	const toggleLightMenu = useRoomLightingStore((state) => state.toggleLightMenu);
+
+	const [renderMenu, setRenderMenu] = useState(lightMenuOpen);
+	const [isClosing, setIsClosing] = useState(false);
+	const [ceilingBrightness, setCeilingBrightness] = useState(0);
+	const [ledBrightness, setLEDBrightness] = useState(0);
+
+	const moodsRef = useRef<HTMLDivElement>(null);
+
+	useEffect(() => {
+		if (lightMenuOpen) {
+			setIsClosing(false);
+			setRenderMenu(true);
+			return;
+		}
+
+		if (!renderMenu) return;
+		setIsClosing(true);
+		const hideMenu = window.setTimeout(() => setRenderMenu(false), 1000);
+		return () => window.clearTimeout(hideMenu);
+	}, [lightMenuOpen, renderMenu]);
+
+	useEffect(() => {
+		const moods = moodsRef.current;
+		if (!moods) return;
+
+		let frameId = 0;
+		let previousTime = 0;
+		let virtualScrollLeft = moods.scrollLeft;
+		let direction = 1;
+		let pauseUntil = 0;
+		let userIsScrolling = false;
+		let resumeTimeout = 0;
+
+		const pauseAutoScroll = () => {
+			userIsScrolling = true;
+			window.clearTimeout(resumeTimeout);
+
+			resumeTimeout = window.setTimeout(() => {
+				virtualScrollLeft = moods.scrollLeft;
+				userIsScrolling = false;
+			}, 1500);
+		};
+
+		const autoScroll = (time: number) => {
+			const maxScrollLeft = moods.scrollWidth - moods.clientWidth;
+
+			if (maxScrollLeft <= 0) {
+				virtualScrollLeft = 0;
+				moods.scrollLeft = 0;
+			} else if (!userIsScrolling && previousTime && time >= pauseUntil) {
+				const elapsedSeconds = (time - previousTime) / 1000;
+
+				virtualScrollLeft += direction * elapsedSeconds * 12;
+				moods.scrollLeft = virtualScrollLeft;
+
+				if (direction === 1 && virtualScrollLeft >= maxScrollLeft) {
+					virtualScrollLeft = maxScrollLeft;
+					moods.scrollLeft = maxScrollLeft;
+					direction = -1;
+					pauseUntil = time + 1200;
+				}
+
+				if (direction === -1 && virtualScrollLeft <= 0) {
+					virtualScrollLeft = 0;
+					moods.scrollLeft = 0;
+					direction = 1;
+					pauseUntil = time + 1200;
+				}
+			}
+
+			previousTime = time;
+			frameId = window.requestAnimationFrame(autoScroll);
+		};
+
+		frameId = window.requestAnimationFrame(autoScroll);
+
+		moods.addEventListener("wheel", pauseAutoScroll, { passive: true });
+		moods.addEventListener("pointerdown", pauseAutoScroll);
+		moods.addEventListener("touchstart", pauseAutoScroll, { passive: true });
+
+		return () => {
+			window.cancelAnimationFrame(frameId);
+			window.clearTimeout(resumeTimeout);
+			moods.removeEventListener("wheel", pauseAutoScroll);
+			moods.removeEventListener("pointerdown", pauseAutoScroll);
+			moods.removeEventListener("touchstart", pauseAutoScroll);
+		};
+	}, [renderMenu]);
 
 	if (vrPhase !== VRTransition.IDLE) return;
 
 	return (
 		<>
-			<button className="lighting-menu-btn">
+			<button className="lighting-menu-btn" onClick={() => toggleLightMenu(lightMenuOpen)}>
 				<Lightbulb className="lighting-icon" size={24} />
 			</button>
+
+			{renderMenu && (
+				<div className={`lighting-menu ${isClosing ? "is-closing" : "is-opening"}`}>
+					<section>
+						<img className="ceiling-example" src="/images/LightingMenu/ceiling-pendant-lamp.png" />
+						<h1>Room Lights</h1>
+					</section>
+					<div className="lighting-menu-divider"></div>
+					<section>
+						<span className="lighting-menu-heading">Ceiling Light</span>
+						<div className="color-controls">
+							<span>Color</span>
+							<div className="lighting-menu-colors">
+								{selectableColors.map((color) => (
+									<button className="lighting-menu-color" style={{ backgroundColor: color, "--swatch-color": color } as CSSProperties} />
+								))}
+							</div>
+							<div className="lighting-menu-intensity">
+								<Sun size={30} color="#888" />
+								<input
+									type="range"
+									onChange={(event) => setCeilingBrightness(Number(event.target.value))}
+									style={{ "--progress": `${ceilingBrightness}%` } as CSSProperties}
+								/>
+								<Sun size={30} color="#FFF2DC" />
+							</div>
+						</div>
+					</section>
+					<div className="lighting-menu-divider"></div>
+					<section>
+						<span className="lighting-menu-heading">LED Light</span>
+						<div className="color-controls">
+							<span>Color</span>
+							<div className="lighting-menu-colors">
+								{selectableColors.map((color) => (
+									<button className="lighting-menu-color" style={{ backgroundColor: color, "--swatch-color": color } as CSSProperties} />
+								))}
+							</div>
+							<div className="lighting-menu-intensity">
+								<Sun size={30} color="#888" />
+								<input
+									type="range"
+									onChange={(event) => setLEDBrightness(Number(event.target.value))}
+									style={{ "--progress": `${ledBrightness}%` } as CSSProperties}
+								/>
+								<Sun size={30} color="#FFF2DC" />
+							</div>
+						</div>
+					</section>
+					<div className="lighting-menu-divider"></div>
+					<section>
+						<span className="lighting-menu-heading">Moods</span>
+						<div ref={moodsRef} className="moods">
+							<div className="mood">
+								<img src="/images/LightingMenu/themes/golden-hour.png" />
+								<p>Golden Hour</p>
+							</div>
+
+							<div className="mood">
+								<img src="/images/LightingMenu/themes/ocean-breeze.png" />
+								<p>Ocean Breeze</p>
+							</div>
+
+							<div className="mood">
+								<img src="/images/LightingMenu/themes/forest-glow.png" />
+								<p>Forest Glow</p>
+							</div>
+
+							<div className="mood">
+								<img src="/images/LightingMenu/themes/violet-haze.png" />
+								<p>Violet Haze</p>
+							</div>
+
+							<div className="mood">
+								<img src="/images/LightingMenu/themes/sunset-bloom.png" />
+								<p>Sunset Bloom</p>
+							</div>
+
+							<div className="mood">
+								<img src="/images/LightingMenu/themes/arctic-calm.png" />
+								<p>Arctic Calm</p>
+							</div>
+
+							<div className="mood">
+								<img src="/images/LightingMenu/themes/midnight-neon.png" />
+								<p>Midnight Neon</p>
+							</div>
+
+							<div className="mood">
+								<img src="/images/LightingMenu/themes/aurora-drift.png" />
+								<p>Aurora Drift</p>
+							</div>
+
+							<div className="mood">
+								<img src="/images/LightingMenu/themes/ember-night.png" />
+								<p>Ember Night</p>
+							</div>
+
+							<div className="mood">
+								<img src="/images/LightingMenu/themes/soft-daylight.png" />
+								<p>Soft Daylight</p>
+							</div>
+						</div>
+					</section>
+				</div>
+			)}
 		</>
 	);
 };
