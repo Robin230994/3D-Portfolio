@@ -3,7 +3,6 @@ import { useVRStore, VRTransition } from "../../stores/useVRStore";
 import { Lightbulb, Sun } from "lucide-react";
 import { useRoomLightingStore } from "../../stores/useRoomLightingStore";
 import { Color } from "three";
-import { ROOM_THEMES } from "../../utils/Presets";
 
 const selectableColors = ["#F4AC5A", "#FFF2DC", "#3ED4B2", "#37B8D4", "#43247A", "#C53855"];
 

@@ -4,12 +4,12 @@ import { foundationMaterial } from "../../utils/Materials";
 import { useCameraStore } from "../../stores/useCameraStore";
 import { folder, useControls } from "leva";
 import { useRef } from "react";
+import { useRoomLightingStore } from "../../stores/useRoomLightingStore";
 
 import PictureFrame from "../Targets/PictureFrame/PictureFrame";
 import Window from "../Targets/Window/Window";
 import PositionMarker from "../PositionMarker/PositionMarker";
 import useRoomLightSwitch from "../../hooks/useRoomLightSwitch";
-import { useRoomLightingStore } from "../../stores/useRoomLightingStore";
 
 const Foundation: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 	const Foundation = nodes["foundation_t1"] as Mesh;
@@ -23,7 +23,7 @@ const Foundation: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 	useRoomLightSwitch(activeCeilingColor, ceilingLightRef);
 	useRoomLightSwitch(activeCeilingColor, ceilingLightMaterialRef);
 
-	const { ceilingLightPos, ceilingLightRot, ceilingLightWidth, ceilingLightHeight, ceilingLightIntensity } = useControls("Lights", {
+	const { ceilingLightPos, ceilingLightRot, ceilingLightWidth, ceilingLightHeight } = useControls("Lights", {
 		Ceiling: folder(
 			{
 				ceilingLightPos: { value: { x: 0, y: 1.9, z: 0 }, step: 0.1 },
