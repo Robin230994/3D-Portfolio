@@ -378,3 +378,16 @@ export const colorMixPresets: Record<string, ColorMixDefinition> = {
 
 	ultramarine__white: { name: "Cornflower" },
 };
+
+export const ROOM_THEMES = {
+	Golden_Hour: ["#F4AC5A", "#F4AC5A"],
+	Ocean_Breeze: ["#37B8D4", "#45D6A8"],
+	Forest_Glow: ["#5FAE6B", "#A8D58A"],
+	Violet_Haze: ["#6B3C9A", "#B17BE4"],
+	Sunset_Bloom: ["#FF914D", "#E9647A"],
+	Arctic_Calm: ["#BFDFFF", "#72B9E8"],
+	Midnight_Neon: ["#43247A", "#087F99"],
+	Aurora_Drift: ["#3ED4B2", "#7952CC"],
+	Ember_Night: ["#F06A36", "#C53855"],
+	Soft_Daylight: ["#FFF2DC", "#FFD9A6"],
+} as const;

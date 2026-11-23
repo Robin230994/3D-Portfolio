@@ -3,6 +3,7 @@ import { useVRStore, VRTransition } from "../../stores/useVRStore";
 import { Lightbulb, Sun } from "lucide-react";
 import { useRoomLightingStore } from "../../stores/useRoomLightingStore";
 import { Color } from "three";
+import { ROOM_THEMES } from "../../utils/Presets";
 
 const selectableColors = ["#F4AC5A", "#FFF2DC", "#3ED4B2", "#37B8D4", "#43247A", "#C53855"];
 
@@ -14,9 +15,10 @@ const LightingMenu: FC = () => {
 	const ceilingLampBrightness = useRoomLightingStore((state) => state.ceilingLampBrightness);
 	const ledLampBrightness = useRoomLightingStore((state) => state.ledLampBrightness);
 	const setCeilingColor = useRoomLightingStore((state) => state.setCeilingColor);
-	const setActiveLEDColor = useRoomLightingStore((state) => state.setLEDColor);
+	const setLEDColor = useRoomLightingStore((state) => state.setLEDColor);
 	const setCeilingLampBrightness = useRoomLightingStore((state) => state.setCeilingLampBrightness);
 	const setLEDLampBrightness = useRoomLightingStore((state) => state.setLEDLampBrightness);
+	const setRoomColorTheme = useRoomLightingStore((state) => state.setRoomColorTheme);
 	const toggleLightMenu = useRoomLightingStore((state) => state.toggleLightMenu);
 
 	const [renderMenu, setRenderMenu] = useState(lightMenuOpen);
@@ -170,7 +172,7 @@ const LightingMenu: FC = () => {
 										<button
 											className={`lighting-menu-color ${activeLEDColor.equals(convertedColor) ? "active-color" : ""}`}
 											style={{ backgroundColor: color, "--swatch-color": color } as CSSProperties}
-											onClick={() => setActiveLEDColor(convertedColor)}
+											onClick={() => setLEDColor(convertedColor)}
 										/>
 									);
 								})}
@@ -194,52 +196,52 @@ const LightingMenu: FC = () => {
 					<section>
 						<span className="lighting-menu-heading">Moods</span>
 						<div ref={moodsRef} className="moods">
-							<div className="mood">
+							<div className="mood" onClick={() => setRoomColorTheme("Golden_Hour")}>
 								<img src="/images/LightingMenu/themes/golden-hour.png" />
 								<p>Golden Hour</p>
 							</div>
 
-							<div className="mood">
+							<div className="mood" onClick={() => setRoomColorTheme("Ocean_Breeze")}>
 								<img src="/images/LightingMenu/themes/ocean-breeze.png" />
 								<p>Ocean Breeze</p>
 							</div>
 
-							<div className="mood">
+							<div className="mood" onClick={() => setRoomColorTheme("Forest_Glow")}>
 								<img src="/images/LightingMenu/themes/forest-glow.png" />
 								<p>Forest Glow</p>
 							</div>
 
-							<div className="mood">
+							<div className="mood" onClick={() => setRoomColorTheme("Violet_Haze")}>
 								<img src="/images/LightingMenu/themes/violet-haze.png" />
 								<p>Violet Haze</p>
 							</div>
 
-							<div className="mood">
+							<div className="mood" onClick={() => setRoomColorTheme("Sunset_Bloom")}>
 								<img src="/images/LightingMenu/themes/sunset-bloom.png" />
 								<p>Sunset Bloom</p>
 							</div>
 
-							<div className="mood">
+							<div className="mood" onClick={() => setRoomColorTheme("Arctic_Calm")}>
 								<img src="/images/LightingMenu/themes/arctic-calm.png" />
 								<p>Arctic Calm</p>
 							</div>
 
-							<div className="mood">
+							<div className="mood" onClick={() => setRoomColorTheme("Midnight_Neon")}>
 								<img src="/images/LightingMenu/themes/midnight-neon.png" />
 								<p>Midnight Neon</p>
 							</div>
 
-							<div className="mood">
+							<div className="mood" onClick={() => setRoomColorTheme("Aurora_Drift")}>
 								<img src="/images/LightingMenu/themes/aurora-drift.png" />
 								<p>Aurora Drift</p>
 							</div>
 
-							<div className="mood">
+							<div className="mood" onClick={() => setRoomColorTheme("Ember_Night")}>
 								<img src="/images/LightingMenu/themes/ember-night.png" />
 								<p>Ember Night</p>
 							</div>
 
-							<div className="mood">
+							<div className="mood" onClick={() => setRoomColorTheme("Soft_Daylight")}>
 								<img src="/images/LightingMenu/themes/soft-daylight.png" />
 								<p>Soft Daylight</p>
 							</div>

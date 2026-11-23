@@ -1,6 +1,7 @@
 import { AnimationClip, Color, Vector2 } from "three";
 import { Vector3, Vector4 } from "three";
 import { CubeTexture, DirectionalLight, Material, Matrix3, Matrix4, Mesh, Quaternion, Scene, Texture } from "three";
+import { ROOM_THEMES } from "./Presets";
 
 export type MaterialUpdateParams = {
 	[key: string]: unknown;
@@ -81,4 +82,5 @@ export type ColorOption = {
 	hexCode: string;
 };
 
+export type RoomTheme = keyof typeof ROOM_THEMES;
 export type LoadingState = "Loading" | "Ready" | "Revealing" | "Finished";
