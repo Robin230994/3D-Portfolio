@@ -2,12 +2,17 @@ import { CSSProperties, FC, useEffect, useRef, useState } from "react";
 import { useVRStore, VRTransition } from "../../stores/useVRStore";
 import { Lightbulb, Sun } from "lucide-react";
 import { useRoomLightingStore } from "../../stores/useRoomLightingStore";
+import { Color } from "three";
 
 const selectableColors = ["#F4AC5A", "#FFF2DC", "#3ED4B2", "#37B8D4", "#43247A", "#C53855"];
 
 const LightingMenu: FC = () => {
 	const vrPhase = useVRStore((state) => state.vrPhase);
 	const lightMenuOpen = useRoomLightingStore((state) => state.lightMenuOpen);
+	const activeCeilingColor = useRoomLightingStore((state) => state.activeCeilingColor);
+	const activeLEDColor = useRoomLightingStore((state) => state.activeLEDColor);
+	const setCeilingColor = useRoomLightingStore((state) => state.setCeilingColor);
+	const setActiveLEDColor = useRoomLightingStore((state) => state.setLEDColor);
 	const toggleLightMenu = useRoomLightingStore((state) => state.toggleLightMenu);
 
 	const [renderMenu, setRenderMenu] = useState(lightMenuOpen);
@@ -118,9 +123,23 @@ const LightingMenu: FC = () => {
 						<div className="color-controls">
 							<span>Color</span>
 							<div className="lighting-menu-colors">
-								{selectableColors.map((color) => (
-									<button className="lighting-menu-color" style={{ backgroundColor: color, "--swatch-color": color } as CSSProperties} />
-								))}
+								{selectableColors.map((color) => {
+									const convertedColor = new Color(color);
+
+									return (
+										<button
+											key={color}
+											className={`lighting-menu-color ${activeCeilingColor.equals(convertedColor) ? "active-color" : ""}`}
+											style={
+												{
+													backgroundColor: color,
+													"--swatch-color": color,
+												} as CSSProperties
+											}
+											onClick={() => setCeilingColor(convertedColor)}
+										/>
+									);
+								})}
 							</div>
 							<div className="lighting-menu-intensity">
 								<Sun size={30} color="#888" />
@@ -135,13 +154,20 @@ const LightingMenu: FC = () => {
 					</section>
 					<div className="lighting-menu-divider"></div>
 					<section>
-						<span className="lighting-menu-heading">LED Light</span>
+						<span className="lighting-menu-heading">Corner Light</span>
 						<div className="color-controls">
 							<span>Color</span>
 							<div className="lighting-menu-colors">
-								{selectableColors.map((color) => (
-									<button className="lighting-menu-color" style={{ backgroundColor: color, "--swatch-color": color } as CSSProperties} />
-								))}
+								{selectableColors.map((color) => {
+									const convertedColor = new Color(color);
+									return (
+										<button
+											className={`lighting-menu-color ${activeLEDColor.equals(convertedColor) ? "active-color" : ""}`}
+											style={{ backgroundColor: color, "--swatch-color": color } as CSSProperties}
+											onClick={() => setActiveLEDColor(convertedColor)}
+										/>
+									);
+								})}
 							</div>
 							<div className="lighting-menu-intensity">
 								<Sun size={30} color="#888" />

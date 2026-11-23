@@ -1,16 +1,26 @@
-import { Mesh } from "three";
+import { Mesh, MeshStandardMaterial, RectAreaLight } from "three";
 import { CustomMeshProps } from "../../utils/Interfaces";
 import { foundationMaterial } from "../../utils/Materials";
 import { useCameraStore } from "../../stores/useCameraStore";
 import { folder, useControls } from "leva";
+import { useRef } from "react";
 
 import PictureFrame from "../Targets/PictureFrame/PictureFrame";
 import Window from "../Targets/Window/Window";
 import PositionMarker from "../PositionMarker/PositionMarker";
+import useRoomLightSwitch from "../../hooks/useRoomLightSwitch";
+import { useRoomLightingStore } from "../../stores/useRoomLightingStore";
 
 const Foundation: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 	const Foundation = nodes["foundation_t1"] as Mesh;
 	const setCurrentCameraPlace = useCameraStore((state) => state.setCurrentCameraPlace);
+	const activeCeilingColor = useRoomLightingStore((state) => state.activeCeilingColor);
+
+	const ceilingLightMaterialRef = useRef<MeshStandardMaterial>(null);
+	const ceilingLightRef = useRef<RectAreaLight>(null);
+
+	useRoomLightSwitch(activeCeilingColor, ceilingLightRef);
+	useRoomLightSwitch(activeCeilingColor, ceilingLightMaterialRef);
 
 	const { ceilingLightPos, ceilingLightRot, ceilingLightWidth, ceilingLightHeight, ceilingLightIntensity } = useControls("Lights", {
 		Ceiling: folder(
@@ -33,11 +43,12 @@ const Foundation: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 			{/** Emissive Ceiling lamp */}
 			<mesh position={[0, 4.22, 0]}>
 				<boxGeometry args={[2.48, 0.015, 0.98]} />
-				<meshStandardMaterial color="#fff4df" emissive="#f4ac5a" emissiveIntensity={8} toneMapped={false} />
+				<meshStandardMaterial ref={ceilingLightMaterialRef} color="#fff4df" emissive="#f4ac5a" emissiveIntensity={8} toneMapped={false} />
 			</mesh>
 
 			<rectAreaLight
-				color={"#f4ac5a"}
+				ref={ceilingLightRef}
+				color="#f4ac5a"
 				intensity={ceilingLightIntensity}
 				position={[ceilingLightPos.x, ceilingLightPos.y, ceilingLightPos.z]}
 				rotation={[ceilingLightRot.x, ceilingLightRot.y, ceilingLightRot.z]}
