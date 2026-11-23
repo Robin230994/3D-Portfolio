@@ -6,8 +6,9 @@ import { useLoader } from "@react-three/fiber";
 import { DRACOLoader, GLTFLoader, RectAreaLightUniformsLib } from "three/examples/jsm/Addons.js";
 import { Bloom, EffectComposer, ToneMapping } from "@react-three/postprocessing";
 import { memo, useCallback, useEffect, useRef, useState } from "react";
-import { DirectionalLight, DirectionalLightHelper, Object3D, Vector3 } from "three";
+import { DirectionalLight, DirectionalLightHelper, HemisphereLight, Object3D, Vector3 } from "three";
 import { ToneMappingMode } from "postprocessing";
+import { useRoomLightingStore } from "../stores/useRoomLightingStore";
 
 import Foundation from "./Foundation/Foundation";
 import Desks from "./Desks/Desks";
@@ -26,6 +27,7 @@ import ObjectT7 from "./ObjectT7/ObjectT7";
 import GodRays from "./GodRays/GodRays";
 import ObjectT8 from "./ObjectT8/ObjectT8";
 import AutoPerformance from "./AutoPerformance/AutoPerformance";
+import useRoomLightSwitch from "../hooks/useRoomLightSwitch";
 
 RectAreaLightUniformsLib.init();
 
@@ -45,6 +47,12 @@ function Portfolio({ loadingState, isDebugMode, onWorldRevealEnd }: { loadingSta
 	/** REFS */
 	const directionalLightRef = useRef<DirectionalLight>(null!);
 	const sunTargetRef = useRef<Object3D>(null!);
+	const hemisphereLightRef = useRef<HemisphereLight>(null);
+
+	/** HOOKS */
+	const activeCeilingColor = useRoomLightingStore((state) => state.activeCeilingColor);
+
+	useRoomLightSwitch(activeCeilingColor, hemisphereLightRef);
 
 	useHelper(directionalLightRef, DirectionalLightHelper, 0.8, "#ff0000");
 
@@ -72,7 +80,7 @@ function Portfolio({ loadingState, isDebugMode, onWorldRevealEnd }: { loadingSta
 			HemisPhereLight: folder({
 				hemisphereSkyColor: { value: "#DCE6EE" },
 				hemisphereGroundColor: { value: "#625E59" },
-				hemisphereIntensity: { value: 0.42, step: 0.01 },
+				hemisphereIntensity: { value: 0.62, step: 0.01 },
 			}),
 
 			DirectionalLight: folder({
@@ -176,7 +184,7 @@ function Portfolio({ loadingState, isDebugMode, onWorldRevealEnd }: { loadingSta
 						shadow-radius={lightParams.directionalShadowRadius}
 					/>
 					<object3D ref={sunTargetRef} position={[lightParams.directionalTarget.x, lightParams.directionalTarget.y, lightParams.directionalTarget.z]} />
-					<hemisphereLight args={[lightParams.hemisphereSkyColor, lightParams.hemisphereGroundColor, lightParams.hemisphereIntensity]} />
+					<hemisphereLight ref={hemisphereLightRef} args={["#F4AC5A", "#625E59", lightParams.hemisphereIntensity]} />
 
 					{/* Soft daylight entering from the rear/right-side window. */}
 					<rectAreaLight

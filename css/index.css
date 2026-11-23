@@ -400,7 +400,7 @@
   width: 500px;
   z-index: 9999;
   top: 50%;
-  left: 50%;
+  left: 280px;
   padding: 10px 30px;
   border-radius: 15px;
   display: flex;
@@ -411,7 +411,6 @@
   font-family: "Orbitron", Inter, system-ui, sans-serif;
   font-weight: 300;
   overflow: hidden;
-  transform: translate(-50%, -50%);
   background: radial-gradient(circle at 0% 100%, rgba(181, 112, 57, 0.28), transparent 44%), linear-gradient(145deg, rgba(73, 55, 42, 0.94), rgba(29, 28, 27, 0.95) 52%, rgba(14, 17, 18, 0.96));
 }
 .lighting-menu .ceiling-example {
