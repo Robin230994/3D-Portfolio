@@ -66,8 +66,7 @@ const OccolusQuestUI: React.FC<OccolusQuestUIProps> = ({ props }) => {
 					<mesh name={name} geometry={OcculusHeadset.geometry} material={OcculusHeadset.material}>
 						<Outlines thickness={3} scale={hovered === name ? 1 : 0} color={"white"} />
 					</mesh>
-
-					<mesh name={name} geometry={OcculusHeadsetLP.geometry} material={OcculusHeadsetLP.material}>
+					<mesh name={name} geometry={OcculusHeadsetLP.geometry} material={OcculusHeadset.material}>
 						<Outlines thickness={3} scale={hovered === name ? 1 : 0} color={"white"} />
 					</mesh>
 				</Detailed>
