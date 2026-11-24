@@ -61,7 +61,7 @@ const Logos: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 				visibilityMode="hover"
 				shortcut={2}
 				scale={2}
-				label={"Visit me on LinkedIn"}
+				label={"Visit me on Github"}
 				position={[githubInteractionLabelPos.x, githubInteractionLabelPos.y, githubInteractionLabelPos.z]}
 				staticCameraMovement={true}
 				onTrigger={() => window.open("https://www.linkedin.com/in/robin-dort-37348a231/", "_blank")}

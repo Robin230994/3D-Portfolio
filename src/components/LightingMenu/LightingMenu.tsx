@@ -23,6 +23,9 @@ const LightingMenu: FC = () => {
 	const [renderMenu, setRenderMenu] = useState(lightMenuOpen);
 	const [isClosing, setIsClosing] = useState(false);
 
+	const ceilingProgress = ((ceilingLampBrightness - 1) / (5 - 1)) * 100;
+	const ledProgress = ((ledLampBrightness - 1) / (5 - 1)) * 100;
+
 	const moodsRef = useRef<HTMLDivElement>(null);
 
 	useEffect(() => {
@@ -153,7 +156,7 @@ const LightingMenu: FC = () => {
 									step={0.5}
 									value={ceilingLampBrightness}
 									onChange={(event) => setCeilingLampBrightness(Number(event.target.value))}
-									style={{ "--progress": `${ceilingLampBrightness}%` } as CSSProperties}
+									style={{ "--progress": `${ceilingProgress}%` } as CSSProperties}
 								/>
 								<Sun size={30} color="#FFF2DC" />
 							</div>
@@ -185,7 +188,7 @@ const LightingMenu: FC = () => {
 									step={0.5}
 									value={ledLampBrightness}
 									onChange={(event) => setLEDLampBrightness(Number(event.target.value))}
-									style={{ "--progress": `${ledLampBrightness}%` } as CSSProperties}
+									style={{ "--progress": `${ledProgress}%` } as CSSProperties}
 								/>
 								<Sun size={30} color="#FFF2DC" />
 							</div>
