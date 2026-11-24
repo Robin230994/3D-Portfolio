@@ -19,8 +19,8 @@ interface IRoomLighting {
 
 export const useRoomLightingStore = create<IRoomLighting>((set) => ({
 	lightMenuOpen: false,
-	activeCeilingColor: new Color("#FFF2DC"),
-	activeLEDColor: new Color("#FFD9A6"),
+	activeCeilingColor: new Color("#F4AC5A"),
+	activeLEDColor: new Color("#F4AC5A"),
 	ceilingLampBrightness: 2.5,
 	ledLampBrightness: 4.5,
 	toggleLightMenu: (open) => set({ lightMenuOpen: !open }),
