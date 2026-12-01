@@ -68,7 +68,7 @@ function Portfolio({ loadingState, isDebugMode, onWorldRevealEnd }: { loadingSta
 		{
 			AmbientLight: folder(
 				{
-					ambientLightIntensity: { value: 0.18, min: 0, max: 10, step: 0.01 },
+					ambientLightIntensity: { value: 0.28, min: 0, max: 10, step: 0.01 },
 				},
 				{ collapsed: true },
 			),

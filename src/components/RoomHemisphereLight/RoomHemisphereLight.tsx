@@ -16,7 +16,7 @@ const RoomHemisphereLight: FC = () => {
 		{
 			HemisphereLight: folder(
 				{
-					hemisphereIntensity: { value: 0.62, step: 0.01 },
+					hemisphereIntensity: { value: 0.92, step: 0.01 },
 				},
 				{ collapsed: true },
 			),
