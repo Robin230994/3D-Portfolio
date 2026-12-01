@@ -33,7 +33,7 @@ const useMusicStore = create<IMusicStore>((set) => ({
 	currentSongTime: 0,
 	songDurations: {},
 	musicMenuOpen: false,
-	volume: 0.75,
+	volume: 0.05,
 
 	play: (song) => set({ playing: true, currentSong: song }),
 	playNext: () =>

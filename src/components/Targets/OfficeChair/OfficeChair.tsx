@@ -24,7 +24,7 @@ const OfficeChair: React.FC<CustomMeshProps> = ({ name, nodes, animations }) => 
 			action: "ChairRotation",
 			options: { loop: false, loopCount: 1 },
 		});
-	}, []);
+	}, [playChairSound]);
 
 	const interactions = useInteraction({
 		onClick: handleChairClick,
