@@ -1,9 +1,9 @@
-import { Mesh, MeshStandardMaterial, RectAreaLight } from "three";
+import { Mesh, MeshStandardMaterial, RectAreaLight, PositionalAudio as PositionalAudioThree } from "three";
 import { CustomMeshProps } from "../../utils/Interfaces";
 import { foundationMaterial } from "../../utils/Materials";
 import { useCameraStore } from "../../stores/useCameraStore";
 import { folder, useControls } from "leva";
-import { useRef } from "react";
+import { MutableRefObject, useRef } from "react";
 import { useRoomLightingStore } from "../../stores/useRoomLightingStore";
 
 import PictureFrame from "../Targets/PictureFrame/PictureFrame";
@@ -12,7 +12,12 @@ import PositionMarker from "../PositionMarker/PositionMarker";
 import useRoomLightSwitch from "../../hooks/useRoomLightSwitch";
 import useSoundEffect from "../../hooks/useSoundEffect";
 
-const Foundation: React.FC<CustomMeshProps> = ({ name, nodes }) => {
+type TFoundation = CustomMeshProps & {
+	windowOpen: MutableRefObject<boolean>;
+	outsideSoundRef: MutableRefObject<PositionalAudioThree | null>;
+};
+
+const Foundation: React.FC<TFoundation> = ({ name, nodes, windowOpen, outsideSoundRef }) => {
 	const Foundation = nodes["foundation_t1"] as Mesh;
 	const setCurrentCameraPlace = useCameraStore((state) => state.setCurrentCameraPlace);
 	const activeCeilingColor = useRoomLightingStore((state) => state.activeCeilingColor);
@@ -63,7 +68,7 @@ const Foundation: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 			/>
 
 			{/** Window */}
-			<Window name="Window" nodes={nodes} />
+			<Window name="Window" nodes={nodes} windowOpen={windowOpen} outsideSoundRef={outsideSoundRef} />
 
 			{/** Picture Frame */}
 			<PictureFrame name="PictureFrame" nodes={nodes} />

@@ -1,33 +1,52 @@
-import React, { memo, useRef } from "react";
+import React, { memo, MutableRefObject, useRef } from "react";
 import WindowUI from "./WindowUI";
 import useInteraction from "../../../hooks/useInteraction";
 import { CustomMeshProps } from "../../../utils/Interfaces";
 import { Mesh, PositionalAudio } from "three";
 import { useFrame } from "@react-three/fiber";
-import InteractionLabel from "../../InteractionLabel/InteractionLabel";
 import { useControls } from "leva";
+import InteractionLabel from "../../InteractionLabel/InteractionLabel";
+
+type TWindow = CustomMeshProps & {
+	windowOpen: MutableRefObject<boolean>;
+	outsideSoundRef: MutableRefObject<PositionalAudio | null>;
+};
 
 const moveTowards = (current: number, target: number, step: number) => {
 	if (Math.abs(target - current) <= step) return target;
 	return current + Math.sign(target - current) * step;
 };
 
-const Window: React.FC<CustomMeshProps> = ({ name, nodes }) => {
+const Window: React.FC<TWindow> = ({ name, nodes, windowOpen, outsideSoundRef }) => {
 	const windowRef = useRef<Mesh | null>(null);
 	const windowHandleRef = useRef<Mesh | null>(null);
 	const windowAudioRef = useRef<PositionalAudio>(null);
-	const windowOpenRef = useRef(false);
 
 	const interaction = useInteraction({
 		onClick: () => {
-			windowOpenRef.current = windowOpenRef.current ? false : true;
-			if (windowAudioRef.current) {
-				if (windowAudioRef.current.isPlaying) windowAudioRef.current.stop();
-				windowAudioRef.current.setVolume(2.5);
-				windowAudioRef.current.play();
-			}
+			toggleWindow();
 		},
 	});
+
+	const toggleWindow = () => {
+		if (windowAudioRef.current) {
+			if (windowAudioRef.current.isPlaying) windowAudioRef.current.stop();
+			windowAudioRef.current.setVolume(1);
+			windowAudioRef.current.play();
+		}
+
+		windowOpen.current = !windowOpen.current;
+		const outsideAudio = outsideSoundRef.current;
+		if (!outsideAudio) return;
+		if (windowOpen.current) {
+			if (!outsideAudio.isPlaying) {
+				outsideAudio.setVolume(10);
+				outsideAudio.play();
+			}
+		} else {
+			outsideAudio.stop();
+		}
+	};
 
 	const { interactionLabelPos } = useControls(
 		"Window",
@@ -43,7 +62,7 @@ const Window: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 		const windowRotationStep = (0.15 / 1) * delta;
 		const windowHandleRotationStep = (3.14 / 1) * delta;
 
-		if (windowOpenRef.current) {
+		if (windowOpen.current) {
 			// Open: turn the handle completely before moving the window.
 			windowHandleRef.current.rotation.x = moveTowards(windowHandleRef.current.rotation.x, 3.14, windowHandleRotationStep);
 			if (windowHandleRef.current.rotation.x === 3.14) {
@@ -76,16 +95,11 @@ const Window: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 				visibilityMode="hover"
 				shortcut={1}
 				scale={2}
-				label={windowOpenRef.current ? "Close window" : "Open window"}
+				label={windowOpen.current ? "Close window" : "Open window"}
 				position={[interactionLabelPos.x, interactionLabelPos.y, interactionLabelPos.z]}
 				staticCameraMovement
 				onTrigger={() => {
-					windowOpenRef.current = windowOpenRef.current ? false : true;
-					if (windowAudioRef.current) {
-						if (windowAudioRef.current.isPlaying) windowAudioRef.current.stop();
-						windowAudioRef.current.setVolume(2.5);
-						windowAudioRef.current.play();
-					}
+					toggleWindow();
 				}}
 			/>
 		</>

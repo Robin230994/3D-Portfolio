@@ -6,7 +6,7 @@ import { useLoader } from "@react-three/fiber";
 import { DRACOLoader, GLTFLoader, RectAreaLightUniformsLib } from "three/examples/jsm/Addons.js";
 import { Bloom, EffectComposer, ToneMapping } from "@react-three/postprocessing";
 import { memo, useCallback, useEffect, useRef, useState } from "react";
-import { DirectionalLight, DirectionalLightHelper, Object3D, Vector3 } from "three";
+import { DirectionalLight, DirectionalLightHelper, Object3D, Vector3, PositionalAudio as PositionalAudioThree } from "three";
 import { ToneMappingMode } from "postprocessing";
 
 import Foundation from "./Foundation/Foundation";
@@ -46,6 +46,8 @@ function Portfolio({ loadingState, isDebugMode, onWorldRevealEnd }: { loadingSta
 	/** REFS */
 	const directionalLightRef = useRef<DirectionalLight>(null!);
 	const sunTargetRef = useRef<Object3D>(null!);
+	const windowOpenRef = useRef<boolean>(false);
+	const outsideSoundRef = useRef<PositionalAudioThree | null>(null);
 
 	/** HOOKS */
 	useHelper(directionalLightRef, DirectionalLightHelper, 0.8, "#ff0000");
@@ -187,7 +189,7 @@ function Portfolio({ loadingState, isDebugMode, onWorldRevealEnd }: { loadingSta
 
 				<group name="office-room">
 					{/************ BASE (Walls + Roof + Floor) ************/}
-					<Foundation name="Foundation" nodes={nodes} />
+					<Foundation name="Foundation" nodes={nodes} windowOpen={windowOpenRef} outsideSoundRef={outsideSoundRef} />
 
 					{/************ All objects inside the room ************/}
 					<group name="objects">
@@ -211,7 +213,7 @@ function Portfolio({ loadingState, isDebugMode, onWorldRevealEnd }: { loadingSta
 			</Center>
 			<group position={outsideOffset}>
 				<GodRays name="GodRays" nodes={nodes} />
-				<Outside name="Outside" nodes={nodes} />
+				<Outside name="Outside" nodes={nodes} outsideSoundRef={outsideSoundRef} />
 			</group>
 		</>
 	);
