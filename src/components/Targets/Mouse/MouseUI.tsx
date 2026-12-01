@@ -1,7 +1,19 @@
 import React, { MutableRefObject, RefObject } from "react";
 import { IUIComponentProps } from "../../../utils/Types";
-import { ArrowHelper, DirectionalLight, DoubleSide, Group, Material, Matrix4, Mesh, ShaderMaterial, Vector3 } from "three";
-import { Detailed, PivotControls } from "@react-three/drei";
+import {
+	ArrowHelper,
+	DirectionalLight,
+	DoubleSide,
+	Group,
+	Material,
+	Matrix4,
+	Mesh,
+	PositionalAudio as PositionalAudioTHREE,
+	ShaderMaterial,
+	Vector3,
+} from "three";
+import { Detailed, PivotControls, PositionalAudio } from "@react-three/drei";
+import { useFocusStore } from "../../../stores/useFocusStore";
 
 interface MouseUIProps extends IUIComponentProps {
 	props: {
@@ -29,6 +41,7 @@ interface MouseUIProps extends IUIComponentProps {
 				rightAxisArrowRef: RefObject<ArrowHelper>;
 				mouseAreaMaterialRef: RefObject<ShaderMaterial>;
 				mouseIsDragging: MutableRefObject<boolean>;
+				mouseAudioRef: RefObject<PositionalAudioTHREE>;
 			};
 		};
 	};
@@ -44,14 +57,17 @@ const MouseUI: React.FC<MouseUIProps> = ({ props }) => {
 
 	const { name, nodes, ot7Material, axisHelperVisible } = myData;
 	const { handleMouseDrag, setAxisHelperVisible, handleVirtualWheel, clickVirtualMouse } = myFunctions;
-	const { mouseRef, mousePivotRef, leftAxisArrowRef, rightAxisArrowRef, mouseAreaMaterialRef, mouseIsDragging } = myRefs;
+	const { mouseRef, mousePivotRef, leftAxisArrowRef, rightAxisArrowRef, mouseAreaMaterialRef, mouseIsDragging, mouseAudioRef } = myRefs;
 
 	const Mouse: Mesh = nodes["Mouse"] as Mesh;
 	const MouseLP: Mesh = nodes["Mouse_LP"] as Mesh;
 
+	const selectObjectFocus = useFocusStore((state) => state.selectObjectFocus);
+
 	return (
 		<group name={name}>
 			<PivotControls
+				enabled={selectObjectFocus !== null && selectObjectFocus.name === "Screen"}
 				ref={mousePivotRef}
 				anchor={[0, 0, 0]}
 				activeAxes={[true, false, true]}
@@ -75,21 +91,30 @@ const MouseUI: React.FC<MouseUIProps> = ({ props }) => {
 						scale={Mouse.scale}
 						material={ot7Material}
 						onPointerEnter={() => {
-							setAxisHelperVisible(true);
-							document.body.style.cursor = "pointer";
+							if (selectObjectFocus !== null && selectObjectFocus.name === "Screen") {
+								setAxisHelperVisible(true);
+								document.body.style.cursor = "pointer";
+							}
 						}}
 						onPointerLeave={() => {
-							setAxisHelperVisible(false);
-							document.body.style.cursor = "default";
+							if (selectObjectFocus !== null && selectObjectFocus.name === "Screen") {
+								setAxisHelperVisible(false);
+								document.body.style.cursor = "default";
+							}
 						}}
 						onWheel={(event) => {
-							event.stopPropagation();
-							handleVirtualWheel(event.deltaY);
+							if (selectObjectFocus !== null && selectObjectFocus.name === "Screen") {
+								event.stopPropagation();
+								handleVirtualWheel(event.deltaY);
+							}
 						}}
 						onClick={() => {
-							if (!mouseIsDragging.current) clickVirtualMouse();
-						}}
-					/>
+							if (selectObjectFocus !== null && selectObjectFocus.name === "Screen") {
+								if (!mouseIsDragging.current) clickVirtualMouse();
+							}
+						}}>
+						<PositionalAudio ref={mouseAudioRef} url="/audio/soundeffects/apple-mouse-click.mp3" distance={1} loop={false} />
+					</mesh>
 
 					<mesh geometry={MouseLP.geometry} position={MouseLP.position} rotation={MouseLP.rotation} scale={MouseLP.scale} material={ot7Material} />
 				</Detailed>

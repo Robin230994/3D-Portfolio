@@ -1,6 +1,6 @@
 import React, { memo, useCallback, useMemo, useRef, useState } from "react";
 import { CustomMeshProps } from "../../../utils/Interfaces";
-import { ArrowHelper, Group, Matrix4, Mesh, ShaderMaterial, Vector3 } from "three";
+import { ArrowHelper, Group, Matrix4, Mesh, PositionalAudio as PositionalAudio, ShaderMaterial, Vector3 } from "three";
 import { useVirtualCursorStore, VIRTUAL_DESKTOP_SIZE } from "../../../stores/useVirtualCursorStore";
 import MouseUI from "./MouseUI";
 
@@ -20,6 +20,7 @@ const Mouse: React.FC<CustomMeshProps> = ({ name, nodes, materials }) => {
 	const mouseAreaMaterialRef = useRef<ShaderMaterial>(null);
 	const mouseIsDragging = useRef<boolean>(false);
 	const dragPositionRef = useRef(new Vector3());
+	const mouseAudioRef = useRef<PositionalAudio>(null);
 
 	const [axisHelperVisible, setAxisHelperVisible] = useState(false);
 
@@ -54,6 +55,13 @@ const Mouse: React.FC<CustomMeshProps> = ({ name, nodes, materials }) => {
 	);
 
 	const clickVirtualMouse = useCallback(() => {
+		// Play audio on mouse click
+		if (mouseAudioRef.current) {
+			if (mouseAudioRef.current.isPlaying) mouseAudioRef.current.stop();
+			mouseAudioRef.current.setVolume(2.5);
+			mouseAudioRef.current.play();
+		}
+
 		// restrict the click to the macbook desktop
 		const macbookDesktop = document.querySelector(".mac-desktop");
 		const virtualCursor = document.querySelector<HTMLElement>(".mac-desktop .virtual-cursor");
@@ -107,7 +115,7 @@ const Mouse: React.FC<CustomMeshProps> = ({ name, nodes, materials }) => {
 				myData: { name, nodes, axisHelperVisible, ot7Material },
 			},
 			functions: { myFunctions: { handleMouseDrag, setAxisHelperVisible, handleVirtualWheel, clickVirtualMouse } },
-			refs: { myRefs: { mouseRef, mousePivotRef, leftAxisArrowRef, rightAxisArrowRef, mouseAreaMaterialRef, mouseIsDragging } },
+			refs: { myRefs: { mouseRef, mousePivotRef, leftAxisArrowRef, rightAxisArrowRef, mouseAreaMaterialRef, mouseIsDragging, mouseAudioRef } },
 		}),
 		[axisHelperVisible, clickVirtualMouse, handleMouseDrag, handleVirtualWheel, name, nodes, ot7Material],
 	);

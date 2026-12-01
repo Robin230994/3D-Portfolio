@@ -1,5 +1,5 @@
 import { ISong } from "./Interfaces";
-import { AnimationConfig, CameraInfo, ColorMixDefinition } from "./Types";
+import { AnimationConfig, CameraInfo } from "./Types";
 
 export const cameraPresets: Record<string, CameraInfo> = {
 	IntroPoint: {
@@ -249,12 +249,12 @@ export const songs: Array<ISong> = [
 	{
 		id: 1,
 		title: "Lofi",
-		file: "/music/lofi-chill.mp3",
+		file: "/audio/music/lofi-chill.mp3",
 	},
 	{
 		id: 2,
 		title: "Blues",
-		file: "/music/blues.mp3",
+		file: "/audio/music/blues.mp3",
 	},
 ];
 
