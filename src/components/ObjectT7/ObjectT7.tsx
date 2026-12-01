@@ -10,6 +10,7 @@ import CloseLabel from "../CloseLabel/CloseLabel";
 import ScreenDesktop from "../Targets/ScreenDesktop/ScreenDesktop";
 import Mouse from "../Targets/Mouse/Mouse";
 import InteractionLabel from "../InteractionLabel/InteractionLabel";
+import useSoundEffect from "../../hooks/useSoundEffect";
 
 const ObjectT7: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 	const ObjectT8: Mesh = nodes["object_t8"] as Mesh;
@@ -26,9 +27,12 @@ const ObjectT7: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 
 	const [screenVisible, setScreenVisible] = useState<boolean>(false);
 
+	const { play: playCameraMoveSound } = useSoundEffect("/audio/soundeffects/camera-swoosh.mp3", 0.2);
+
 	const interaction = useInteraction({
 		onClick: () => {
 			if (ot7Ref.current && selectObjectFocus?.name !== "Screen") {
+				playCameraMoveSound();
 				setSelectObjectFocus({ name: "Screen", object: ot7Ref.current });
 				setScreenVisible(true);
 			}
@@ -63,6 +67,7 @@ const ObjectT7: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 						visible={!cameraIsMoving && selectObjectFocus?.name === "Screen"}
 						scaleFactor={0.3}
 						dispatch={() => {
+							playCameraMoveSound();
 							setSelectObjectFocus(null);
 							setScreenVisible(false);
 						}}>
@@ -81,6 +86,7 @@ const ObjectT7: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 				label={"Inspect"}
 				position={[interactionLabelPos.x, interactionLabelPos.y, interactionLabelPos.z]}
 				onTrigger={() => {
+					playCameraMoveSound();
 					setSelectObjectFocus({ name: "Screen", object: ot7Ref.current! });
 					setScreenVisible(true);
 				}}
