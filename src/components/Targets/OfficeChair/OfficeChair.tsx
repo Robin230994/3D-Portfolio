@@ -8,6 +8,7 @@ import { officeChairAnimationPresets } from "../../../utils/Presets";
 import { useControls } from "leva";
 import useInteraction from "../../../hooks/useInteraction";
 import InteractionLabel from "../../InteractionLabel/InteractionLabel";
+import useSoundEffect from "../../../hooks/useSoundEffect";
 
 const OfficeChair: React.FC<CustomMeshProps> = ({ name, nodes, animations }) => {
 	const [action, setAction] = useState<AnimationConfig<"OfficeChair">>(officeChairAnimationPresets.Idle);
@@ -15,7 +16,10 @@ const OfficeChair: React.FC<CustomMeshProps> = ({ name, nodes, animations }) => 
 
 	const { actions } = useAnimations(animations!, upperChairRef);
 
+	const { play: playChairSound } = useSoundEffect("/audio/soundeffects/chair-rotation.wav", 0.3);
+
 	const handleChairClick = useCallback(() => {
+		playChairSound();
 		setAction({
 			action: "ChairRotation",
 			options: { loop: false, loopCount: 1 },
