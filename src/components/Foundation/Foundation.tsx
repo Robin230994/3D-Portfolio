@@ -29,7 +29,7 @@ const Foundation: React.FC<TFoundation> = ({ name, nodes, windowOpen, outsideSou
 	useRoomLightSwitch(activeCeilingColor, ceilingLightRef);
 	useRoomLightSwitch(activeCeilingColor, ceilingLightMaterialRef);
 
-	const { play: playCameraMoveSound } = useSoundEffect("/audio/soundeffects/camera-swoosh.mp3", 1);
+	const { play: playCameraMoveSound } = useSoundEffect("/audio/soundeffects/camera-swoosh.mp3", 0.2);
 
 	// useHelper(ceilingLightRef, RectAreaLightHelper, "#ff0000");
 

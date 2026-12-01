@@ -31,7 +31,7 @@ const Musterbox: React.FC<CustomMeshProps> = ({ name, nodes, animations }) => {
 	const setPanelClosed = useProjectPanelStore((state) => state.setPanelClosed);
 	const setActiveProject = useProjectPanelStore((state) => state.setActiveProject);
 
-	const { play: playCameraMoveSound } = useSoundEffect("/audio/soundeffects/camera-swoosh.mp3", 1);
+	const { play: playCameraMoveSound } = useSoundEffect("/audio/soundeffects/camera-swoosh.mp3", 0.2);
 
 	const { actions } = useAnimations(animations!, musterboxRef);
 	const { backLabelPos, backLabelRot, interactionHoverPosition } = useControls(

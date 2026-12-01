@@ -195,7 +195,7 @@ const PaintingBoard: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 	const selectObjectFocus = useFocusStore((state) => state.selectObjectFocus);
 	const setSelectObjectFocus = useFocusStore((state) => state.setSelectObjectFocus);
 
-	const { play: playCameraMoveSound } = useSoundEffect("/audio/soundeffects/camera-swoosh.mp3", 1);
+	const { play: playCameraMoveSound } = useSoundEffect("/audio/soundeffects/camera-swoosh.mp3", 0.2);
 
 	const cameraIsMoving = useCameraStore((state) => state.cameraIsMoving);
 

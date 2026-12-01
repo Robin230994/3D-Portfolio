@@ -46,7 +46,7 @@ const OcculusQuest: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 	const vrPhase = useVRStore((state) => state.vrPhase);
 	const setVRPhase = useVRStore((state) => state.setVRPhase);
 
-	const { play: playCameraMoveSound } = useSoundEffect("/audio/soundeffects/camera-swoosh.mp3", 1);
+	const { play: playCameraMoveSound } = useSoundEffect("/audio/soundeffects/camera-swoosh.mp3", 0.2);
 
 	const { camera, controls } = useThree();
 

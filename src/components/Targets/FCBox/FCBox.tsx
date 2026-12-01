@@ -41,7 +41,7 @@ const FCBox: React.FC<CustomMeshProps> = ({ name, nodes, animations }) => {
 		}
 	}, [name, setActiveProject, setSelectObjectFocus]);
 
-	const { play: playCameraMoveSound } = useSoundEffect("/audio/soundeffects/camera-swoosh.mp3", 1);
+	const { play: playCameraMoveSound } = useSoundEffect("/audio/soundeffects/camera-swoosh.mp3", 0.2);
 
 	const interaction = useInteraction({
 		onClick: handleFCBoxClick,

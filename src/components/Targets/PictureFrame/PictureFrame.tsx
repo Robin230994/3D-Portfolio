@@ -15,11 +15,12 @@ const PictureFrame: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 	const setSelectObjectFocus = useFocusStore((state) => state.setSelectObjectFocus);
 	const cameraIsMoving = useCameraStore((state) => state.cameraIsMoving);
 
-	const { play: playCameraMoveSound } = useSoundEffect("/audio/soundeffects/camera-swoosh.mp3", 1);
+	const { play: playCameraMoveSound } = useSoundEffect("/audio/soundeffects/camera-swoosh.mp3", 0.2);
 
 	const interaction = useInteraction({
 		onClick: () => {
 			if (pictureFrameRef.current) {
+				playCameraMoveSound();
 				setSelectObjectFocus({ name: name, object: pictureFrameRef.current });
 			}
 		},
