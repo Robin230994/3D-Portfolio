@@ -11,6 +11,7 @@ import useInteraction from "../../../hooks/useInteraction";
 import CloseLabel from "../../CloseLabel/CloseLabel";
 import InteractionLabel from "../../InteractionLabel/InteractionLabel";
 import FCBoxUI from "./FCBoxUI";
+import useSoundEffect from "../../../hooks/useSoundEffect";
 
 const FCBox: React.FC<CustomMeshProps> = ({ name, nodes, animations }) => {
 	/** REFS */
@@ -39,6 +40,8 @@ const FCBox: React.FC<CustomMeshProps> = ({ name, nodes, animations }) => {
 			setActiveProject("FCBox");
 		}
 	}, [name, setActiveProject, setSelectObjectFocus]);
+
+	const { play: playCameraMoveSound } = useSoundEffect("/audio/soundeffects/camera-swoosh.mp3", 1);
 
 	const interaction = useInteraction({
 		onClick: handleFCBoxClick,
@@ -123,7 +126,10 @@ const FCBox: React.FC<CustomMeshProps> = ({ name, nodes, animations }) => {
 				labelPos={[backLabelPos.x, backLabelPos.y, backLabelPos.z]}
 				labelRot={[backLabelRot.x, backLabelRot.y, backLabelRot.z]}
 				visible={!cameraIsMoving && selectObjectFocus?.name === name}
-				dispatch={() => dispatch()}>
+				dispatch={() => {
+					playCameraMoveSound();
+					dispatch();
+				}}>
 				x
 			</CloseLabel>
 			<InteractionLabel
@@ -155,7 +161,10 @@ const FCBox: React.FC<CustomMeshProps> = ({ name, nodes, animations }) => {
 				scale={1.4}
 				label={"Inspect"}
 				position={[interactionHoverPosition.x, interactionHoverPosition.y, interactionHoverPosition.z]}
-				onTrigger={() => handleFCBoxClick()}
+				onTrigger={() => {
+					playCameraMoveSound();
+					handleFCBoxClick();
+				}}
 			/>
 		</>
 	);

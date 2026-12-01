@@ -11,6 +11,7 @@ import MusterboxUI from "./MusterboxUI";
 import useInteraction from "../../../hooks/useInteraction";
 import CloseLabel from "../../CloseLabel/CloseLabel";
 import InteractionLabel from "../../InteractionLabel/InteractionLabel";
+import useSoundEffect from "../../../hooks/useSoundEffect";
 
 const Musterbox: React.FC<CustomMeshProps> = ({ name, nodes, animations }) => {
 	/** REFS */
@@ -29,6 +30,8 @@ const Musterbox: React.FC<CustomMeshProps> = ({ name, nodes, animations }) => {
 	const setSelectObjectFocus = useFocusStore((state) => state.setSelectObjectFocus);
 	const setPanelClosed = useProjectPanelStore((state) => state.setPanelClosed);
 	const setActiveProject = useProjectPanelStore((state) => state.setActiveProject);
+
+	const { play: playCameraMoveSound } = useSoundEffect("/audio/soundeffects/camera-swoosh.mp3", 1);
 
 	const { actions } = useAnimations(animations!, musterboxRef);
 	const { backLabelPos, backLabelRot, interactionHoverPosition } = useControls(
@@ -230,7 +233,10 @@ const Musterbox: React.FC<CustomMeshProps> = ({ name, nodes, animations }) => {
 				labelPos={[backLabelPos.x, backLabelPos.y, backLabelPos.z]}
 				labelRot={[backLabelRot.x, backLabelRot.y, backLabelRot.z]}
 				visible={!cameraIsMoving && selectObjectFocus?.name === name}
-				dispatch={() => dispatch()}>
+				dispatch={() => {
+					playCameraMoveSound();
+					dispatch();
+				}}>
 				x
 			</CloseLabel>
 
@@ -264,7 +270,10 @@ const Musterbox: React.FC<CustomMeshProps> = ({ name, nodes, animations }) => {
 				scale={1.5}
 				label={"Inspect"}
 				position={[interactionHoverPosition.x, interactionHoverPosition.y, interactionHoverPosition.z]}
-				onTrigger={() => handleMusterboxClick()}
+				onTrigger={() => {
+					playCameraMoveSound();
+					handleMusterboxClick();
+				}}
 			/>
 		</>
 	);

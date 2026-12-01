@@ -1,6 +1,7 @@
 import React, { RefObject } from "react";
 import { IUIComponentProps } from "../../../utils/Types";
-import { DirectionalLight, Mesh } from "three";
+import { DirectionalLight, Mesh, PositionalAudio as PositionalAudioTHREE } from "three";
+import { PositionalAudio } from "@react-three/drei";
 import { foundationMaterial, glassMaterial } from "../../../utils/Materials";
 import { ThreeEvent } from "@react-three/fiber";
 import { Outlines } from "@react-three/drei";
@@ -27,6 +28,7 @@ interface WindowUIProps extends IUIComponentProps {
 			myRefs: {
 				windowRef: RefObject<Mesh>;
 				windowHandleRef: RefObject<Mesh>;
+				windowAudioRef: RefObject<PositionalAudioTHREE>;
 			};
 		};
 	};
@@ -39,7 +41,7 @@ const WindowUI: React.FC<WindowUIProps> = ({ props }) => {
 
 	const { name, nodes, hovered } = myData;
 	const { events } = myFunctions;
-	const { windowRef, windowHandleRef } = myRefs;
+	const { windowRef, windowHandleRef, windowAudioRef } = myRefs;
 
 	const Window = nodes["Window"] as Mesh;
 	const WindowHandle = nodes["WindowHandle"] as Mesh;
@@ -76,6 +78,7 @@ const WindowUI: React.FC<WindowUIProps> = ({ props }) => {
 				name={name}
 			/>
 			<Outlines thickness={4} scale={hovered === name ? 1 : 0} color={"white"} />
+			<PositionalAudio ref={windowAudioRef} url="/audio/soundeffects/window-opening.wav" loop={false} />
 		</mesh>
 	);
 };

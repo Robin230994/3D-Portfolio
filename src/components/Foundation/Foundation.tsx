@@ -10,6 +10,7 @@ import PictureFrame from "../Targets/PictureFrame/PictureFrame";
 import Window from "../Targets/Window/Window";
 import PositionMarker from "../PositionMarker/PositionMarker";
 import useRoomLightSwitch from "../../hooks/useRoomLightSwitch";
+import useSoundEffect from "../../hooks/useSoundEffect";
 
 const Foundation: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 	const Foundation = nodes["foundation_t1"] as Mesh;
@@ -22,6 +23,8 @@ const Foundation: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 
 	useRoomLightSwitch(activeCeilingColor, ceilingLightRef);
 	useRoomLightSwitch(activeCeilingColor, ceilingLightMaterialRef);
+
+	const { play: playCameraMoveSound } = useSoundEffect("/audio/soundeffects/camera-swoosh.mp3", 1);
 
 	// useHelper(ceilingLightRef, RectAreaLightHelper, "#ff0000");
 
@@ -70,7 +73,10 @@ const Foundation: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 				position={[1, 0.1, 0]}
 				areaPosition={[1.5, 0.1, 0]}
 				positionKey="IntroPoint"
-				dispatch={() => setCurrentCameraPlace("IntroPoint")}
+				dispatch={() => {
+					playCameraMoveSound();
+					setCurrentCameraPlace("IntroPoint");
+				}}
 			/>
 
 			<PositionMarker
@@ -78,7 +84,10 @@ const Foundation: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 				position={[-1.3, 0.1, -0.1]}
 				areaPosition={[-2.5, 0.1, -0.2]}
 				positionKey="RoomPointOne"
-				dispatch={() => setCurrentCameraPlace("RoomPointOne")}
+				dispatch={() => {
+					playCameraMoveSound();
+					setCurrentCameraPlace("RoomPointOne");
+				}}
 			/>
 
 			<PositionMarker
@@ -86,7 +95,10 @@ const Foundation: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 				position={[2.2, 0.1, 0.4]}
 				areaPosition={[5, 0.1, 1]}
 				positionKey="RoomPointTwo"
-				dispatch={() => setCurrentCameraPlace("RoomPointTwo")}
+				dispatch={() => {
+					playCameraMoveSound();
+					setCurrentCameraPlace("RoomPointTwo");
+				}}
 			/>
 		</group>
 	);

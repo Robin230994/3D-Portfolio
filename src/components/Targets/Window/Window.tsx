@@ -2,7 +2,7 @@ import React, { memo, useRef } from "react";
 import WindowUI from "./WindowUI";
 import useInteraction from "../../../hooks/useInteraction";
 import { CustomMeshProps } from "../../../utils/Interfaces";
-import { Mesh } from "three";
+import { Mesh, PositionalAudio } from "three";
 import { useFrame } from "@react-three/fiber";
 import InteractionLabel from "../../InteractionLabel/InteractionLabel";
 import { useControls } from "leva";
@@ -15,11 +15,17 @@ const moveTowards = (current: number, target: number, step: number) => {
 const Window: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 	const windowRef = useRef<Mesh | null>(null);
 	const windowHandleRef = useRef<Mesh | null>(null);
+	const windowAudioRef = useRef<PositionalAudio>(null);
 	const windowOpenRef = useRef(false);
 
 	const interaction = useInteraction({
 		onClick: () => {
 			windowOpenRef.current = windowOpenRef.current ? false : true;
+			if (windowAudioRef.current) {
+				if (windowAudioRef.current.isPlaying) windowAudioRef.current.stop();
+				windowAudioRef.current.setVolume(2.5);
+				windowAudioRef.current.play();
+			}
 		},
 	});
 
@@ -58,7 +64,7 @@ const Window: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 			myData: { name, nodes, hovered: interaction.hovered },
 		},
 		functions: { myFunctions: { events: interaction.events } },
-		refs: { myRefs: { windowRef, windowHandleRef } },
+		refs: { myRefs: { windowRef, windowHandleRef, windowAudioRef } },
 	};
 
 	return (
@@ -73,7 +79,14 @@ const Window: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 				label={windowOpenRef.current ? "Close window" : "Open window"}
 				position={[interactionLabelPos.x, interactionLabelPos.y, interactionLabelPos.z]}
 				staticCameraMovement
-				onTrigger={() => (windowOpenRef.current = windowOpenRef.current ? false : true)}
+				onTrigger={() => {
+					windowOpenRef.current = windowOpenRef.current ? false : true;
+					if (windowAudioRef.current) {
+						if (windowAudioRef.current.isPlaying) windowAudioRef.current.stop();
+						windowAudioRef.current.setVolume(2.5);
+						windowAudioRef.current.play();
+					}
+				}}
 			/>
 		</>
 	);

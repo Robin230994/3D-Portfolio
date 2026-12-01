@@ -11,6 +11,7 @@ import { useAnimations } from "@react-three/drei";
 import useInteraction from "../../../hooks/useInteraction";
 import InteractionLabel from "../../InteractionLabel/InteractionLabel";
 import CloseLabel from "../../CloseLabel/CloseLabel";
+import useSoundEffect from "../../../hooks/useSoundEffect";
 
 const BambuLab: React.FC<CustomMeshProps> = ({ name, nodes, animations }) => {
 	const bambuLabGroupRef = useRef<Group | null>(null);
@@ -24,6 +25,8 @@ const BambuLab: React.FC<CustomMeshProps> = ({ name, nodes, animations }) => {
 	const [action, setAction] = useState<AnimationConfig<"BambuLab">>(bambuLabAnimationPresets.Idle);
 	const [doorOpen, setDoorOpen] = useState<boolean>(false);
 	const [amsOpen, setAMSOpen] = useState<boolean>(false);
+
+	const { play: playCameraMoveSound } = useSoundEffect("/audio/soundeffects/camera-swoosh.mp3", 1);
 
 	const interaction = useInteraction({
 		onClick: () => {
@@ -110,7 +113,10 @@ const BambuLab: React.FC<CustomMeshProps> = ({ name, nodes, animations }) => {
 				labelRot={[backLabelRot.x, backLabelRot.y, backLabelRot.z]}
 				scaleFactor={0.16}
 				visible={!cameraIsMoving && selectObjectFocus?.name === name}
-				dispatch={() => dispatch()}>
+				dispatch={() => {
+					playCameraMoveSound();
+					dispatch();
+				}}>
 				x
 			</CloseLabel>
 			<InteractionLabel
@@ -143,6 +149,7 @@ const BambuLab: React.FC<CustomMeshProps> = ({ name, nodes, animations }) => {
 				position={[interactionHoverPosition.x, interactionHoverPosition.y, interactionHoverPosition.z]}
 				onTrigger={() => {
 					if (bambuLabGroupRef.current) {
+						playCameraMoveSound();
 						setSelectObjectFocus({ name: name, object: bambuLabGroupRef.current });
 					}
 				}}

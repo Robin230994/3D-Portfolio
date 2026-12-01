@@ -8,11 +8,15 @@ import { useControls } from "leva";
 import useInteraction from "../../../hooks/useInteraction";
 import InteractionLabel from "../../InteractionLabel/InteractionLabel";
 import CloseLabel from "../../CloseLabel/CloseLabel";
+import useSoundEffect from "../../../hooks/useSoundEffect";
 
 const PictureFrame: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 	const selectObjectFocus = useFocusStore((state) => state.selectObjectFocus);
 	const setSelectObjectFocus = useFocusStore((state) => state.setSelectObjectFocus);
 	const cameraIsMoving = useCameraStore((state) => state.cameraIsMoving);
+
+	const { play: playCameraMoveSound } = useSoundEffect("/audio/soundeffects/camera-swoosh.mp3", 1);
+
 	const interaction = useInteraction({
 		onClick: () => {
 			if (pictureFrameRef.current) {
@@ -62,7 +66,10 @@ const PictureFrame: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 				labelRot={[backLabelRot.x, backLabelRot.y, backLabelRot.z]}
 				scaleFactor={0.2}
 				visible={!cameraIsMoving && selectObjectFocus?.name === name}
-				dispatch={() => dispatch()}>
+				dispatch={() => {
+					playCameraMoveSound();
+					dispatch();
+				}}>
 				x
 			</CloseLabel>
 
@@ -76,6 +83,7 @@ const PictureFrame: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 				position={[interactionHoverPosition.x, interactionHoverPosition.y, interactionHoverPosition.z]}
 				onTrigger={() => {
 					if (pictureFrameRef.current) {
+						playCameraMoveSound();
 						setSelectObjectFocus({ name: name, object: pictureFrameRef.current });
 					}
 				}}

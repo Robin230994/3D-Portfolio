@@ -13,6 +13,7 @@ import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import useInteraction from "../../../hooks/useInteraction";
 import CloseLabel from "../../CloseLabel/CloseLabel";
 import InteractionLabel from "../../InteractionLabel/InteractionLabel";
+import useSoundEffect from "../../../hooks/useSoundEffect";
 
 const OcculusQuest: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 	const occulusParentRef = useRef<Group>(null);
@@ -44,6 +45,8 @@ const OcculusQuest: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 
 	const vrPhase = useVRStore((state) => state.vrPhase);
 	const setVRPhase = useVRStore((state) => state.setVRPhase);
+
+	const { play: playCameraMoveSound } = useSoundEffect("/audio/soundeffects/camera-swoosh.mp3", 1);
 
 	const { camera, controls } = useThree();
 
@@ -205,7 +208,10 @@ const OcculusQuest: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 				labelRot={[backLabelRot.x, backLabelRot.y, backLabelRot.z]}
 				scaleFactor={0.15}
 				visible={!cameraIsMoving && selectObjectFocus?.name === name}
-				dispatch={() => dispatch()}>
+				dispatch={() => {
+					playCameraMoveSound();
+					dispatch();
+				}}>
 				x
 			</CloseLabel>
 			{vrPhase === VRTransition.IDLE && (
@@ -247,6 +253,7 @@ const OcculusQuest: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 				label={"Inspect"}
 				position={[interactionHoverPosition.x, interactionHoverPosition.y, interactionHoverPosition.z]}
 				onTrigger={() => {
+					playCameraMoveSound();
 					setSelectObjectFocus({ name: name, object: occulusParentRef.current! });
 					setActiveProject(name);
 				}}

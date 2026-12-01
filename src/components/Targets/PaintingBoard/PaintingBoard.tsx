@@ -13,6 +13,7 @@ import InteractionLabel from "../../InteractionLabel/InteractionLabel";
 import usePaintingStore from "../../../stores/usePaintingStore";
 import ColorMixOverlay from "./ColorMixOverlay";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
+import useSoundEffect from "../../../hooks/useSoundEffect";
 
 const colorMixes: Record<string, ColorMixDefinition> = {
 	"apple-green__black": { name: "Forest Ink" },
@@ -193,6 +194,8 @@ const PaintingBoard: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 
 	const selectObjectFocus = useFocusStore((state) => state.selectObjectFocus);
 	const setSelectObjectFocus = useFocusStore((state) => state.setSelectObjectFocus);
+
+	const { play: playCameraMoveSound } = useSoundEffect("/audio/soundeffects/camera-swoosh.mp3", 1);
 
 	const cameraIsMoving = useCameraStore((state) => state.cameraIsMoving);
 
@@ -398,7 +401,10 @@ const PaintingBoard: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 				labelRot={[backLabelRot.x, backLabelRot.y, backLabelRot.z]}
 				scaleFactor={0.18}
 				visible={!cameraIsMoving && selectObjectFocus?.name === name}
-				dispatch={() => dispatch()}>
+				dispatch={() => {
+					playCameraMoveSound();
+					dispatch();
+				}}>
 				x
 			</CloseLabel>
 
@@ -426,6 +432,7 @@ const PaintingBoard: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 				position={[interactionHoverPosition.x, interactionHoverPosition.y, interactionHoverPosition.z]}
 				onTrigger={() => {
 					if (!paintingBoardRef.current) return;
+					playCameraMoveSound();
 					setSelectObjectFocus({ name: name, object: paintingBoardRef.current });
 				}}
 			/>

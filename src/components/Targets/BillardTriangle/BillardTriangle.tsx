@@ -10,6 +10,7 @@ import { useProjectPanelStore } from "../../../stores/useProjectPanelStore";
 import { useFrame } from "@react-three/fiber";
 import CloseLabel from "../../CloseLabel/CloseLabel";
 import InteractionLabel from "../../InteractionLabel/InteractionLabel";
+import useSoundEffect from "../../../hooks/useSoundEffect";
 
 const BillardTriangle: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 	const triangleRef = useRef<Group>(null);
@@ -23,6 +24,8 @@ const BillardTriangle: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 	const panelClosed = useProjectPanelStore((state) => state.panelClosed);
 	const setPanelClosed = useProjectPanelStore((state) => state.setPanelClosed);
 	const setActiveProject = useProjectPanelStore((state) => state.setActiveProject);
+
+	const { play: playCameraMoveSound } = useSoundEffect("/audio/soundeffects/camera-swoosh.mp3", 1);
 
 	const interaction = useInteraction({
 		onClick: () => {
@@ -91,7 +94,10 @@ const BillardTriangle: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 				labelRot={[backLabelRot.x, backLabelRot.y, backLabelRot.z]}
 				scaleFactor={0.18}
 				visible={!cameraIsMoving && selectObjectFocus?.name === name}
-				dispatch={() => dispatch()}>
+				dispatch={() => {
+					playCameraMoveSound();
+					dispatch();
+				}}>
 				x
 			</CloseLabel>
 
@@ -127,6 +133,7 @@ const BillardTriangle: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 				position={[interactionHoverPosition.x, interactionHoverPosition.y, interactionHoverPosition.z]}
 				onTrigger={() => {
 					if (triangleRef.current) {
+						playCameraMoveSound();
 						setSelectObjectFocus({ name: name, object: triangleRef.current });
 						setActiveProject("BillardTriangle");
 					}
