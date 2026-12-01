@@ -18,12 +18,16 @@ const ImageObjectT1: React.FC<CustomMeshProps> = ({ name, nodes, animations }) =
 
 	const coffeeSmokeMatRef = useRef<ShaderMaterial | null>(null);
 
-	const { coffeeTPos, coffeeTRot, coffeeSPos, coffeeSRot } = useControls("CoffeeTexture", {
-		coffeeTPos: { value: { x: 7.53, y: 1.42, z: -0.86 }, step: 0.01 },
-		coffeeTRot: { value: { x: -Math.PI / 2, y: 0, z: 0 }, step: 0.01 },
-		coffeeSPos: { value: { x: 0, y: 0, z: 0.065 }, step: 0.01 },
-		coffeeSRot: { value: { x: Math.PI / 2, y: Math.PI / 2, z: 0 }, step: 0.01 },
-	});
+	const { coffeeTPos, coffeeTRot, coffeeSPos, coffeeSRot } = useControls(
+		"CoffeeTexture",
+		{
+			coffeeTPos: { value: { x: 7.53, y: 1.42, z: -0.86 }, step: 0.01 },
+			coffeeTRot: { value: { x: -Math.PI / 2, y: 0, z: 0 }, step: 0.01 },
+			coffeeSPos: { value: { x: 0, y: 0, z: 0.065 }, step: 0.01 },
+			coffeeSRot: { value: { x: Math.PI / 2, y: Math.PI / 2, z: 0 }, step: 0.01 },
+		},
+		{ collapsed: true },
+	);
 
 	useFrame((state) => {
 		const { clock } = state;

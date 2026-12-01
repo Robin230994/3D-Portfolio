@@ -20,10 +20,14 @@ const Logos: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 	const linkedInLogoRef = useRef<Mesh>(null);
 	const githubLogoRef = useRef<Mesh>(null);
 
-	const { linkedIninteractionLabelPos, githubInteractionLabelPos } = useControls("Logos", {
-		linkedIninteractionLabelPos: { value: { x: 3.8, y: 3.7, z: -3.0 }, step: 0.1 },
-		githubInteractionLabelPos: { value: { x: 4.7, y: 3.7, z: -3.0 }, step: 0.1 },
-	});
+	const { linkedIninteractionLabelPos, githubInteractionLabelPos } = useControls(
+		"Logos",
+		{
+			linkedIninteractionLabelPos: { value: { x: 3.8, y: 3.7, z: -3.0 }, step: 0.1 },
+			githubInteractionLabelPos: { value: { x: 4.7, y: 3.7, z: -3.0 }, step: 0.1 },
+		},
+		{ collapsed: true },
+	);
 
 	const uiComponentProps = {
 		data: {

@@ -48,10 +48,14 @@ const RobbiUI: React.FC<RobbiUIProps> = ({ props }) => {
 	// 	leftIrisPos: { value: { x: 0, y: 0, z: 0 }, step: 0.01 },
 	// });
 
-	const { robbi_pos, robbi_rot } = useControls("Robbi", {
-		robbi_pos: { value: { x: 7.18, y: 1.23, z: 0 }, step: 0.01 },
-		robbi_rot: { value: { x: 0, y: -1.46, z: 0 }, step: 0.01 },
-	});
+	const { robbi_pos, robbi_rot } = useControls(
+		"Robbi",
+		{
+			robbi_pos: { value: { x: 7.18, y: 1.23, z: 0 }, step: 0.01 },
+			robbi_rot: { value: { x: 0, y: -1.46, z: 0 }, step: 0.01 },
+		},
+		{ collapsed: true },
+	);
 
 	return (
 		<group name="Robbi_Rig" position={[robbi_pos.x, robbi_pos.y, robbi_pos.z]} rotation={[robbi_rot.x, robbi_rot.y, robbi_rot.z]} ref={rigRef}>

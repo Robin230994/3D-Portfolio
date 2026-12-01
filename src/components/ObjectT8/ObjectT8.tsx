@@ -17,16 +17,20 @@ const ObjectT8: FC<CustomMeshProps> = ({ name, nodes }) => {
 	useRoomLightSwitch(activeLEDColor, pointLightMaterialRef);
 	useRoomLightSwitch(activeLEDColor, pointLightRef);
 
-	const { LED_pointLightPos, LED_pointLightDistance, LED_pointLightDecay } = useControls("Lights", {
-		LED_Lamp: folder(
-			{
-				LED_pointLightPos: { value: { x: 6.5, y: 1.8, z: 2.6 }, step: 0.1 },
-				LED_pointLightDistance: { value: 2.8, step: 0.1 },
-				LED_pointLightDecay: { value: 2.6, step: 0.1 },
-			},
-			{ collapsed: true },
-		),
-	});
+	const { LED_pointLightPos, LED_pointLightDistance, LED_pointLightDecay } = useControls(
+		"Lights",
+		{
+			LED_Lamp: folder(
+				{
+					LED_pointLightPos: { value: { x: 6.5, y: 1.8, z: 2.6 }, step: 0.1 },
+					LED_pointLightDistance: { value: 2.8, step: 0.1 },
+					LED_pointLightDecay: { value: 2.6, step: 0.1 },
+				},
+				{ collapsed: true },
+			),
+		},
+		{ collapsed: true },
+	);
 
 	return (
 		<group name={name}>

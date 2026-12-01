@@ -70,48 +70,58 @@ function Portfolio({ loadingState, isDebugMode, onWorldRevealEnd }: { loadingSta
 				{
 					ambientLightIntensity: { value: 0.18, min: 0, max: 10, step: 0.01 },
 				},
-				{ collapsed: false },
+				{ collapsed: true },
 			),
 
-			DirectionalLight: folder({
-				directionalIntensity: {
-					value: 2.2,
-					min: 0,
-					max: 10,
-					step: 0.1,
+			DirectionalLight: folder(
+				{
+					directionalIntensity: {
+						value: 2.2,
+						min: 0,
+						max: 10,
+						step: 0.1,
+					},
+
+					directionalPosition: {
+						// Outside and above the window on the room's right-hand wall.
+						value: { x: 10.5, y: 6, z: -0.2 },
+						step: 0.1,
+					},
+
+					directionalTarget: {
+						value: { x: 1.5, y: 1.2, z: 0 },
+						step: 0.1,
+					},
+
+					directionalColor: {
+						value: "#FFF0D8",
+					},
+
+					directionalShadowRadius: { value: 2, step: 0.1 },
 				},
+				{ collapsed: true },
+			),
 
-				directionalPosition: {
-					// Outside and above the window on the room's right-hand wall.
-					value: { x: 10.5, y: 6, z: -0.2 },
-					step: 0.1,
+			WindowFill: folder(
+				{
+					windowFillPos: { value: { x: 7.72, y: 2.15, z: -0.04 }, step: 0.01 },
+					windowFillIntensity: { value: 6.5, min: 0, max: 30, step: 0.1 },
+					windowFillColor: { value: "#fff0d8" },
 				},
-
-				directionalTarget: {
-					value: { x: 1.5, y: 1.2, z: 0 },
-					step: 0.1,
-				},
-
-				directionalColor: {
-					value: "#FFF0D8",
-				},
-
-				directionalShadowRadius: { value: 2, step: 0.1 },
-			}),
-
-			WindowFill: folder({
-				windowFillPos: { value: { x: 7.72, y: 2.15, z: -0.04 }, step: 0.01 },
-				windowFillIntensity: { value: 6.5, min: 0, max: 30, step: 0.1 },
-				windowFillColor: { value: "#fff0d8" },
-			}),
+				{ collapsed: true },
+			),
 		},
 		{ collapsed: true },
 	);
 
-	const { environmentIntensity, environmentRotation } = useControls("Environment", {
-		environmentIntensity: { value: 0.38, step: 0.05, min: 0.01 },
-		environmentRotation: { value: { x: 0, y: 0, z: 0 }, step: 0.01 },
-	});
+	const { environmentIntensity, environmentRotation } = useControls(
+		"Environment",
+		{
+			environmentIntensity: { value: 0.38, step: 0.05, min: 0.01 },
+			environmentRotation: { value: { x: 0, y: 0, z: 0 }, step: 0.01 },
+		},
+		{ collapsed: true },
+	);
 
 	const alignOutsideToRoom = useCallback(
 		({

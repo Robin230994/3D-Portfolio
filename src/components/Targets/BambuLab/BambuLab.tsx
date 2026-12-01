@@ -37,15 +37,19 @@ const BambuLab: React.FC<CustomMeshProps> = ({ name, nodes, animations }) => {
 	});
 
 	const { backLabelPos, backLabelRot, interactionDoorOpenPos, interactionDoorOpenRot, interactionAMSOpenPos, interactionAMSOpenRot, interactionHoverPosition } =
-		useControls("BambuLab", {
-			backLabelPos: { value: { x: -3.67, y: 2.38, z: 1.57 }, step: 0.01 },
-			backLabelRot: { value: { x: 0, y: 2.8, z: 0 }, step: 0.01 },
-			interactionDoorOpenPos: { value: { x: -3.65, y: 2.19, z: 1.43 }, step: 0.01 },
-			interactionDoorOpenRot: { value: { x: 0, y: 2.69, z: 0 }, step: 0.01 },
-			interactionAMSOpenPos: { value: { x: -2.43, y: 2.81, z: 2.12 }, step: 0.01 },
-			interactionAMSOpenRot: { value: { x: 0, y: -2.76, z: 0 }, step: 0.01 },
-			interactionHoverPosition: { value: { x: -3.15, y: 2.5, z: 2 }, step: 0.1 },
-		});
+		useControls(
+			"BambuLab",
+			{
+				backLabelPos: { value: { x: -3.67, y: 2.38, z: 1.57 }, step: 0.01 },
+				backLabelRot: { value: { x: 0, y: 2.8, z: 0 }, step: 0.01 },
+				interactionDoorOpenPos: { value: { x: -3.65, y: 2.19, z: 1.43 }, step: 0.01 },
+				interactionDoorOpenRot: { value: { x: 0, y: 2.69, z: 0 }, step: 0.01 },
+				interactionAMSOpenPos: { value: { x: -2.43, y: 2.81, z: 2.12 }, step: 0.01 },
+				interactionAMSOpenRot: { value: { x: 0, y: -2.76, z: 0 }, step: 0.01 },
+				interactionHoverPosition: { value: { x: -3.15, y: 2.5, z: 2 }, step: 0.1 },
+			},
+			{ collapsed: true },
+		);
 
 	useEffect(() => {
 		const playAction = () => {

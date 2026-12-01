@@ -55,9 +55,13 @@ const PictureFrameUI: React.FC<PictureFrameUIProps> = ({ props }) => {
 
 	const PictureFrame: Mesh = nodes["Picture_Frame001"] as Mesh;
 
-	const { certificatePos } = useControls("PictureFrame", {
-		certificatePos: { value: { x: 1.64, y: 2.78, z: 2.93 }, step: 0.01 },
-	});
+	const { certificatePos } = useControls(
+		"PictureFrame",
+		{
+			certificatePos: { value: { x: 1.64, y: 2.78, z: 2.93 }, step: 0.01 },
+		},
+		{ collapsed: true },
+	);
 
 	return (
 		<group name={name}>

@@ -17,32 +17,36 @@ const CameraController: React.FC<CameraControllerProps> = ({ isDebugMode }) => {
 	useOrbitControlsEvents(controlsRef);
 	useCameraMovement(controlsRef);
 
-	const { cameraPos, cameraRot, azimuthal, polar, hdeg2rad, vdeg2rad } = useControls("Camera Presets", {
-		cameraPos: {
-			value: [...cameraPresets.IntroPoint.position],
-			step: 0.01,
+	const { cameraPos, cameraRot, azimuthal, polar, hdeg2rad, vdeg2rad } = useControls(
+		"Camera Presets",
+		{
+			cameraPos: {
+				value: [...cameraPresets.IntroPoint.position],
+				step: 0.01,
+			},
+			cameraRot: {
+				value: [...cameraPresets.IntroPoint.target],
+				step: 0.01,
+			},
+			azimuthal: {
+				value: cameraPresets.IntroPoint.azimuthal,
+				step: 0.01,
+			},
+			polar: {
+				value: cameraPresets.IntroPoint.polar,
+				step: 0.01,
+			},
+			hdeg2rad: {
+				value: cameraPresets.IntroPoint.hdeg2rad,
+				step: 0.01,
+			},
+			vdeg2rad: {
+				value: cameraPresets.IntroPoint.vdeg2rad,
+				step: 0.01,
+			},
 		},
-		cameraRot: {
-			value: [...cameraPresets.IntroPoint.target],
-			step: 0.01,
-		},
-		azimuthal: {
-			value: cameraPresets.IntroPoint.azimuthal,
-			step: 0.01,
-		},
-		polar: {
-			value: cameraPresets.IntroPoint.polar,
-			step: 0.01,
-		},
-		hdeg2rad: {
-			value: cameraPresets.IntroPoint.hdeg2rad,
-			step: 0.01,
-		},
-		vdeg2rad: {
-			value: cameraPresets.IntroPoint.vdeg2rad,
-			step: 0.01,
-		},
-	});
+		{ collapsed: true },
+	);
 
 	//initialize start position of camera
 	useEffect(() => {

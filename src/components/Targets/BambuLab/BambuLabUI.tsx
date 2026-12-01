@@ -54,21 +54,29 @@ const BambuLabUI: React.FC<BambuLabUIProps> = ({ props }) => {
 	const PLARollHolder: Mesh = nodes["Circle001"] as Mesh;
 	const PLARoll: Mesh = nodes["PLARoll"] as Mesh;
 
-	const { matHolder1Pos, matHolder2Pos, matHolder3Pos, matHolder4Pos, matHolderRot } = useControls("BambuLab", {
-		matHolder1Pos: { value: { x: 0.36, y: 0.87, z: 0.26 }, step: 0.01 },
-		matHolder2Pos: { value: { x: 0.13, y: 0.87, z: 0.26 }, step: 0.01 },
-		matHolder3Pos: { value: { x: -0.1, y: 0.87, z: 0.26 }, step: 0.01 },
-		matHolder4Pos: { value: { x: -0.33, y: 0.87, z: 0.26 }, step: 0.01 },
-		matHolderRot: { value: { x: 0, y: 0, z: -Math.PI / 2 } },
-	});
+	const { matHolder1Pos, matHolder2Pos, matHolder3Pos, matHolder4Pos, matHolderRot } = useControls(
+		"BambuLab",
+		{
+			matHolder1Pos: { value: { x: 0.36, y: 0.87, z: 0.26 }, step: 0.01 },
+			matHolder2Pos: { value: { x: 0.13, y: 0.87, z: 0.26 }, step: 0.01 },
+			matHolder3Pos: { value: { x: -0.1, y: 0.87, z: 0.26 }, step: 0.01 },
+			matHolder4Pos: { value: { x: -0.33, y: 0.87, z: 0.26 }, step: 0.01 },
+			matHolderRot: { value: { x: 0, y: 0, z: -Math.PI / 2 } },
+		},
+		{ collapsed: true },
+	);
 
-	const { rollMat1Pos, rollMat2Pos, rollMat3Pos, rollMat4Pos, rollMatRot } = useControls("BambuLab", {
-		rollMat1Pos: { value: { x: 0.36, y: 0.87, z: 0.26 }, step: 0.001 },
-		rollMat2Pos: { value: { x: 0.13, y: 0.87, z: 0.26 }, step: 0.001 },
-		rollMat3Pos: { value: { x: -0.1, y: 0.87, z: 0.26 }, step: 0.001 },
-		rollMat4Pos: { value: { x: -0.33, y: 0.87, z: 0.26 }, step: 0.001 },
-		rollMatRot: { value: { x: Math.PI / 2, y: 0, z: -Math.PI / 2 }, step: 0.001 },
-	});
+	const { rollMat1Pos, rollMat2Pos, rollMat3Pos, rollMat4Pos, rollMatRot } = useControls(
+		"BambuLab",
+		{
+			rollMat1Pos: { value: { x: 0.36, y: 0.87, z: 0.26 }, step: 0.001 },
+			rollMat2Pos: { value: { x: 0.13, y: 0.87, z: 0.26 }, step: 0.001 },
+			rollMat3Pos: { value: { x: -0.1, y: 0.87, z: 0.26 }, step: 0.001 },
+			rollMat4Pos: { value: { x: -0.33, y: 0.87, z: 0.26 }, step: 0.001 },
+			rollMatRot: { value: { x: Math.PI / 2, y: 0, z: -Math.PI / 2 }, step: 0.001 },
+		},
+		{ collapsed: true },
+	);
 
 	const plaMaterialHolderInstances = useMemo(
 		() => [

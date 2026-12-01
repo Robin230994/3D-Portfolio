@@ -64,6 +64,7 @@ const OfficeChairUI: React.FC<OfficeChairUIProps> = ({ props }) => {
 				{ collapsed: true },
 			),
 		},
+		{ collapsed: true },
 	);
 
 	const chairRollInstances = useMemo(

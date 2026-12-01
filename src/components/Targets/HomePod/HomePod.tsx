@@ -26,10 +26,14 @@ const HomePod: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 		onClick: handleHomePodClick,
 	});
 
-	const { notePos, interactionHoverPosition } = useControls("MusicNotes", {
-		notePos: { value: { x: -0.9, y: 2.7, z: -2.6 } },
-		interactionHoverPosition: { value: { x: -0.9, y: 2.65, z: -2.6 }, step: 0.01 },
-	});
+	const { notePos, interactionHoverPosition } = useControls(
+		"MusicNotes",
+		{
+			notePos: { value: { x: -0.9, y: 2.7, z: -2.6 } },
+			interactionHoverPosition: { value: { x: -0.9, y: 2.65, z: -2.6 }, step: 0.01 },
+		},
+		{ collapsed: true },
+	);
 
 	const uiComponentProps = useMemo(
 		() => ({

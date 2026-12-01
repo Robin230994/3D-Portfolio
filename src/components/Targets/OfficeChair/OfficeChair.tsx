@@ -42,9 +42,13 @@ const OfficeChair: React.FC<CustomMeshProps> = ({ name, nodes, animations }) => 
 		setAction(officeChairAnimationPresets.Idle);
 	}, [action, actions, animations]);
 
-	const { interactionLabelPos } = useControls("OfficeChair", {
-		interactionLabelPos: { value: { x: 5.6, y: 1.4, z: 0.5 }, step: 0.1 },
-	});
+	const { interactionLabelPos } = useControls(
+		"OfficeChair",
+		{
+			interactionLabelPos: { value: { x: 5.6, y: 1.4, z: 0.5 }, step: 0.1 },
+		},
+		{ collapsed: true },
+	);
 
 	const uiComponentProps = useMemo(
 		() => ({

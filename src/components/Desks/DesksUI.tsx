@@ -34,16 +34,20 @@ const DesksUI: React.FC<DesksUIProps> = ({ props }) => {
 	const DeskObjects: Mesh = nodes["desk_objects_t1"] as Mesh;
 	const ChairRoll: Mesh = nodes["ChairRoll"] as Mesh;
 
-	const { positionFR, rotationFR, positionSR, rotationSR, positionTR, rotationTR, positionFTR, rotationFTR } = useControls("DeskRolls", {
-		positionFR: { value: { x: 1.56, y: 0.13, z: 2.12 }, step: 0.01 },
-		positionSR: { value: { x: 2.2, y: 0.13, z: 2.12 }, step: 0.01 },
-		positionTR: { value: { x: 2.2, y: 0.13, z: 2.74 }, step: 0.01 },
-		positionFTR: { value: { x: 1.56, y: 0.13, z: 2.74 }, step: 0.01 },
-		rotationFR: { value: { x: 0, y: Math.PI, z: 1.57 }, step: 0.01 },
-		rotationSR: { value: { x: 0, y: Math.PI, z: 1.57 }, step: 0.01 },
-		rotationTR: { value: { x: 0, y: Math.PI, z: 1.57 }, step: 0.01 },
-		rotationFTR: { value: { x: 0, y: Math.PI, z: 1.57 }, step: 0.01 },
-	});
+	const { positionFR, rotationFR, positionSR, rotationSR, positionTR, rotationTR, positionFTR, rotationFTR } = useControls(
+		"DeskRolls",
+		{
+			positionFR: { value: { x: 1.56, y: 0.13, z: 2.12 }, step: 0.01 },
+			positionSR: { value: { x: 2.2, y: 0.13, z: 2.12 }, step: 0.01 },
+			positionTR: { value: { x: 2.2, y: 0.13, z: 2.74 }, step: 0.01 },
+			positionFTR: { value: { x: 1.56, y: 0.13, z: 2.74 }, step: 0.01 },
+			rotationFR: { value: { x: 0, y: Math.PI, z: 1.57 }, step: 0.01 },
+			rotationSR: { value: { x: 0, y: Math.PI, z: 1.57 }, step: 0.01 },
+			rotationTR: { value: { x: 0, y: Math.PI, z: 1.57 }, step: 0.01 },
+			rotationFTR: { value: { x: 0, y: Math.PI, z: 1.57 }, step: 0.01 },
+		},
+		{ collapsed: true },
+	);
 
 	const deskRollsInstance = useMemo(
 		() => [

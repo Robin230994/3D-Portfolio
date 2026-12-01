@@ -26,42 +26,52 @@ const GodRays: React.FC<CustomMeshProps> = ({ nodes }) => {
 	const SimulatedGodRays = nodes["SimulatedGodRays"] as Mesh;
 	const godRaysRef = useRef<Mesh>(null!);
 
-	const { godRaysPosition, godRaysRotation, godRaysScale, uColor, uIntensity, uRayCount } = useControls("SimulatedGodRays", {
-		General: folder({
-			godRaysPosition: {
-				value: { x: 8.3, y: 3.0, z: -0.1 },
-				step: 0.1,
-			},
+	const { godRaysPosition, godRaysRotation, godRaysScale, uColor, uIntensity, uRayCount } = useControls(
+		"SimulatedGodRays",
+		{
+			General: folder(
+				{
+					godRaysPosition: {
+						value: { x: 8.3, y: 3.0, z: -0.1 },
+						step: 0.1,
+					},
 
-			godRaysRotation: {
-				value: { x: 0, y: 0, z: 0.8 },
-				step: 0.1,
-			},
+					godRaysRotation: {
+						value: { x: 0, y: 0, z: 0.8 },
+						step: 0.1,
+					},
 
-			godRaysScale: {
-				value: { x: 1.5, y: 0.6, z: 1.0 },
-				step: 0.1,
-			},
-		}),
+					godRaysScale: {
+						value: { x: 1.5, y: 0.6, z: 1.0 },
+						step: 0.1,
+					},
+				},
+				{ collapsed: true },
+			),
 
-		Uniforms: folder({
-			uColor: {
-				value: "#fff4df",
-			},
-			uIntensity: {
-				value: 0.025,
-				min: 0,
-				max: 1,
-				step: 0.01,
-			},
-			uRayCount: {
-				value: 3,
-				min: 1,
-				max: 10,
-				step: 1,
-			},
-		}),
-	});
+			Uniforms: folder(
+				{
+					uColor: {
+						value: "#fff4df",
+					},
+					uIntensity: {
+						value: 0.025,
+						min: 0,
+						max: 1,
+						step: 0.01,
+					},
+					uRayCount: {
+						value: 3,
+						min: 1,
+						max: 10,
+						step: 1,
+					},
+				},
+				{ collapsed: true },
+			),
+		},
+		{ collapsed: true },
+	);
 
 	useEffect(() => {
 		const material = godRaysRef.current?.material as ShaderMaterial | undefined;

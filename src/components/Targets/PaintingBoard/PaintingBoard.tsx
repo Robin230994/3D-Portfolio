@@ -211,13 +211,17 @@ const PaintingBoard: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 			}
 		},
 	});
-	const { backLabelPos, backLabelRot, interactionPickUpPos, interactionPickupRot, interactionHoverPosition } = useControls("PaintingBoard", {
-		backLabelPos: { value: { x: -0.08, y: 1.15, z: 1.67 }, step: 0.01 },
-		backLabelRot: { value: { x: 1.56, y: 3.14, z: 0.1 }, step: 0.01 },
-		interactionPickUpPos: { value: { x: -1.26, y: 1.19, z: 2.23 }, step: 0.01 },
-		interactionPickupRot: { value: { x: -0, y: 2.42, z: 0.0 }, step: 0.01 },
-		interactionHoverPosition: { value: { x: -0.8, y: 1.6, z: 2 }, step: 0.1 },
-	});
+	const { backLabelPos, backLabelRot, interactionPickUpPos, interactionPickupRot, interactionHoverPosition } = useControls(
+		"PaintingBoard",
+		{
+			backLabelPos: { value: { x: -0.08, y: 1.15, z: 1.67 }, step: 0.01 },
+			backLabelRot: { value: { x: 1.56, y: 3.14, z: 0.1 }, step: 0.01 },
+			interactionPickUpPos: { value: { x: -1.26, y: 1.19, z: 2.23 }, step: 0.01 },
+			interactionPickupRot: { value: { x: -0, y: 2.42, z: 0.0 }, step: 0.01 },
+			interactionHoverPosition: { value: { x: -0.8, y: 1.6, z: 2 }, step: 0.1 },
+		},
+		{ collapsed: true },
+	);
 
 	useEffect(() => {
 		if (!brushRef.current) return;

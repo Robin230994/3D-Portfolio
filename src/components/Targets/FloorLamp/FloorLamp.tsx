@@ -23,9 +23,13 @@ const FloorLamp: React.FC<CustomMeshProps> = ({ name, nodes, materials }) => {
 		}
 	}, []);
 
-	const { interactionLabelPos } = useControls("Floor Lamp", {
-		interactionLabelPos: { value: { x: 2.5, y: 2.3, z: -2.5 }, step: 0.1 },
-	});
+	const { interactionLabelPos } = useControls(
+		"Floor Lamp",
+		{
+			interactionLabelPos: { value: { x: 2.5, y: 2.3, z: -2.5 }, step: 0.1 },
+		},
+		{ collapsed: true },
+	);
 
 	const uiComponentProps = {
 		data: {
