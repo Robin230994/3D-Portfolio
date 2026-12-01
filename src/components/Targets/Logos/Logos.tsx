@@ -57,7 +57,7 @@ const Logos: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 				label={"Visit me on LinkedIn"}
 				position={[linkedIninteractionLabelPos.x, linkedIninteractionLabelPos.y, linkedIninteractionLabelPos.z]}
 				staticCameraMovement={true}
-				onTrigger={() => window.open("https://www.linkedin.com/in/robin-dort-37348a231/", "_blank")}
+				onTrigger={() => window.open("https://www.linkedin.com/in/robin-dort-37348a231/", "_blank", "noopener,noreferrer")}
 			/>
 			<InteractionLabel
 				focusName={"GithubLogo"}
@@ -68,7 +68,7 @@ const Logos: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 				label={"Visit me on Github"}
 				position={[githubInteractionLabelPos.x, githubInteractionLabelPos.y, githubInteractionLabelPos.z]}
 				staticCameraMovement={true}
-				onTrigger={() => window.open("https://www.linkedin.com/in/robin-dort-37348a231/", "_blank")}
+				onTrigger={() => window.open("https://github.com/RobinDort", "_blank", "noopener,noreferrer")}
 			/>
 		</>
 	);
