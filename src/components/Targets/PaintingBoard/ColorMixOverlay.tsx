@@ -1,8 +1,9 @@
 import { FC, useEffect, useRef, useState } from "react";
-import { ColorOption } from "../../utils/Types";
+import { ColorOption } from "../../../utils/Types";
 import { Hud, OrthographicCamera } from "@react-three/drei";
 import { ShaderMaterial } from "three";
 import { useFrame, useThree } from "@react-three/fiber";
+import useSoundEffect from "../../../hooks/useSoundEffect";
 
 interface IColorMixOverlay {
 	mixColorOne: ColorOption | null;
@@ -17,8 +18,9 @@ const ColorMixOverlay: FC<IColorMixOverlay> = ({ mixColorOne, mixColorTwo, onCom
 
 	const progressRef = useRef(0);
 	const completedRef = useRef(false);
-
 	const shaderMaterialRef = useRef<ShaderMaterial>(null);
+
+	const { play: playMixSound } = useSoundEffect("/audio/soundeffects/paint-mix.wav", 0.5);
 
 	const size = useThree((state) => state.size);
 
@@ -35,9 +37,10 @@ const ColorMixOverlay: FC<IColorMixOverlay> = ({ mixColorOne, mixColorTwo, onCom
 
 	useEffect(() => {
 		if (!visible || !shaderMaterialRef.current || !mixColorOne || !mixColorTwo) return;
+		playMixSound();
 		shaderMaterialRef.current.uniforms.uColorOne.value.set(`#${mixColorOne.hexCode}`);
 		shaderMaterialRef.current.uniforms.uColorTwo.value.set(`#${mixColorTwo.hexCode}`);
-	}, [mixColorOne, mixColorTwo, visible]);
+	}, [mixColorOne, mixColorTwo, playMixSound, visible]);
 
 	useFrame((state, delta) => {
 		if (!visible || !shaderMaterialRef.current) return;

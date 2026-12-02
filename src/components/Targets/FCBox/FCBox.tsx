@@ -26,6 +26,7 @@ const FCBox: React.FC<CustomMeshProps> = ({ name, nodes, animations }) => {
 	const setPanelClosed = useProjectPanelStore((state) => state.setPanelClosed);
 	const setActiveProject = useProjectPanelStore((state) => state.setActiveProject);
 	const setSelectObjectFocus = useFocusStore((state) => state.setSelectObjectFocus);
+	const { play: playCameraMoveSound } = useSoundEffect("/audio/soundeffects/camera-swoosh.mp3", 0.2);
 
 	/** STATES */
 	const [isOpen, setIsOpen] = useState(false);
@@ -36,12 +37,11 @@ const FCBox: React.FC<CustomMeshProps> = ({ name, nodes, animations }) => {
 	const toggleBox = useCallback(() => setIsOpen((open) => !open), []);
 	const handleFCBoxClick = useCallback(() => {
 		if (fcBoxRef.current) {
+			playCameraMoveSound();
 			setSelectObjectFocus({ name: name, object: fcBoxRef.current });
 			setActiveProject("FCBox");
 		}
-	}, [name, setActiveProject, setSelectObjectFocus]);
-
-	const { play: playCameraMoveSound } = useSoundEffect("/audio/soundeffects/camera-swoosh.mp3", 0.2);
+	}, [name, playCameraMoveSound, setActiveProject, setSelectObjectFocus]);
 
 	const interaction = useInteraction({
 		onClick: handleFCBoxClick,

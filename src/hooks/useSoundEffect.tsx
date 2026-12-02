@@ -29,7 +29,14 @@ const useSoundEffect = (url: string, volume: number = 1) => {
 		});
 	};
 
-	return { play };
+	const stop = () => {
+		const audio = audioRef.current;
+		if (!audio) return;
+		audio.pause();
+		audio.currentTime = 0;
+	};
+
+	return { play, stop };
 };
 
 export default useSoundEffect;

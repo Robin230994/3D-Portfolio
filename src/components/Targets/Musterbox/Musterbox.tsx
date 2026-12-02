@@ -60,10 +60,11 @@ const Musterbox: React.FC<CustomMeshProps> = ({ name, nodes, animations }) => {
 	const switchPanel = useCallback(() => setPanelClosed(!panelClosed), [panelClosed, setPanelClosed]);
 	const handleMusterboxClick = useCallback(() => {
 		if (musterboxRef.current) {
+			playCameraMoveSound();
 			setSelectObjectFocus({ name: name, object: musterboxRef.current });
 			setActiveProject("Musterbox");
 		}
-	}, [name, setActiveProject, setSelectObjectFocus]);
+	}, [name, playCameraMoveSound, setActiveProject, setSelectObjectFocus]);
 
 	const getBoxBaseY = useCallback((box: Mesh) => {
 		const storedBaseY = boxBaseYPositions.current.get(box);

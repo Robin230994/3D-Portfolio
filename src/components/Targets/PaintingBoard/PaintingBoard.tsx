@@ -8,11 +8,11 @@ import { useCameraStore } from "../../../stores/useCameraStore";
 import { useControls } from "leva";
 import { ThreeEvent, useFrame, useThree } from "@react-three/fiber";
 import { ColorMixDefinition, ColorOption } from "../../../utils/Types";
+import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import CloseLabel from "../../CloseLabel/CloseLabel";
 import InteractionLabel from "../../InteractionLabel/InteractionLabel";
 import usePaintingStore from "../../../stores/usePaintingStore";
 import ColorMixOverlay from "./ColorMixOverlay";
-import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import useSoundEffect from "../../../hooks/useSoundEffect";
 
 const colorMixes: Record<string, ColorMixDefinition> = {
@@ -196,12 +196,16 @@ const PaintingBoard: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 	const setSelectObjectFocus = useFocusStore((state) => state.setSelectObjectFocus);
 
 	const { play: playCameraMoveSound } = useSoundEffect("/audio/soundeffects/camera-swoosh.mp3", 0.2);
+	const { play: playBrushSound, stop: stopBrushSound } = useSoundEffect("/audio/soundeffects/paint-brush.wav", 0.35);
 
 	const cameraIsMoving = useCameraStore((state) => state.cameraIsMoving);
 
 	const interaction = useInteraction({
 		onClick: (event: ThreeEvent<MouseEvent>) => {
 			if (!paintingBoardRef.current) return;
+			if (event.object.name !== "Brush" && selectObjectFocus === null) {
+				playCameraMoveSound();
+			}
 			setSelectObjectFocus({ name: name, object: paintingBoardRef.current });
 
 			if (event.object.name === "Blacksmith") {
@@ -332,6 +336,8 @@ const PaintingBoard: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 			const selectedColor = usePaintingStore.getState().selectedColor;
 			if (!selectedColor) return;
 
+			playBrushSound();
+
 			const mixedColor = usePaintingStore.getState().mixedColor;
 
 			// Limit the paintable area to the figures UVs
@@ -345,12 +351,13 @@ const PaintingBoard: React.FC<CustomMeshProps> = ({ name, nodes }) => {
 			paintContext.fill();
 			paintTexture.needsUpdate = true;
 		},
-		[brushPickedUp, brushSize],
+		[brushPickedUp, brushSize, playBrushSound],
 	);
 
 	const stopPainting = useCallback(() => {
 		isPainting.current = false;
-	}, []);
+		stopBrushSound();
+	}, [stopBrushSound]);
 
 	const completeMixAnimation = () => {
 		const mixedColor = getMixedColor(mixColorOne!, mixColorTwo!);
